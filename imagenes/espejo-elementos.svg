@@ -6,6 +6,6 @@
   <circle cx="190" cy="162" r="8" fill="#e3a32f"/><circle cx="380" cy="162" r="8" fill="#188c78"/><circle cx="570" cy="162" r="8" fill="#165e9b"/>
   <text x="177" y="132" fill="#4a6279" font-family="sans-serif" font-size="17" font-weight="700">C</text><text x="371" y="132" fill="#4a6279" font-family="sans-serif" font-size="17" font-weight="700">F</text><text x="565" y="132" fill="#4a6279" font-family="sans-serif" font-size="17" font-weight="700">V</text>
   <path d="M190 205h190M380 205h190" stroke="#8a9eb0" stroke-width="2"/><path d="m190 205 10-6v12zM380 205l-10-6v12zM570 205l-10-6v12z" fill="#8a9eb0"/>
-  <text x="268" y="232" fill="#536e86" font-family="sans-serif" font-size="15">R/2 = f</text><text x="455" y="232" fill="#536e86" font-family="sans-serif" font-size="15">f = R/2</text>
+  <g fill="#536e86" font-family="sans-serif" font-size="15" text-anchor="middle"><text x="276" y="221">R</text><path d="M266 225h20" stroke="#536e86"/><text x="276" y="242">2</text><text x="303" y="232">= f</text><text x="459" y="232">f =</text><text x="493" y="221">R</text><path d="M483 225h20" stroke="#536e86"/><text x="493" y="242">2</text></g>
   <text x="621" y="151" fill="#31516f" font-family="sans-serif" font-size="14">Espejo</text><text x="68" y="151" fill="#536e86" font-family="sans-serif" font-size="13">Eje principal</text>
 </svg>

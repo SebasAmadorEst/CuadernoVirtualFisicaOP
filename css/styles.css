@@ -189,6 +189,19 @@ button { cursor: pointer; }
 .formula-card p { margin: 0; color: #566a7e; font-size: 13px; line-height: 1.6; }
 .formula-stack { display: grid; gap: 8px; color: #0a3f77; font: 750 16px Manrope, "Cambria Math", serif; }
 .formula-inline { margin-top: 11px; color: #125694; font: 750 16px Manrope, "Cambria Math", serif; }
+.math-fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0 .06em;
+  font-size: .9em;
+  line-height: 1.05;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.math-fraction > :first-child { padding: 0 .15em .06em; }
+.math-fraction > :last-child { padding: .06em .15em 0; border-top: 1px solid currentColor; }
 .callout, .note, .worked, .ray-principles, .closing-note {
   margin: 17px 0;
   padding: 16px 19px;
