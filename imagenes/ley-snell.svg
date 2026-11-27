@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 290" role="img" aria-labelledby="t d">
+  <title id="t">Ley de Snell</title><desc id="d">La refracción de un rayo desde aire hacia vidrio de mayor índice, con ángulos medidos desde la normal.</desc>
+  <defs><linearGradient id="m" x2="0" y2="1"><stop stop-color="#f0f8ff"/><stop offset="1" stop-color="#e0f4ee"/></linearGradient><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="context-stroke"/></marker></defs>
+  <rect width="800" height="290" rx="18" fill="url(#m)"/><path d="M30 145h740" stroke="#7690a6" stroke-width="3"/><path d="M400 22v245" stroke="#8ba0b1" stroke-width="2" stroke-dasharray="7 7"/>
+  <path d="M250 34 400 145" fill="none" stroke="#e2a02a" stroke-width="5" marker-end="url(#arrow)"/><path d="M400 145 477 266" fill="none" stroke="#168d78" stroke-width="5" marker-end="url(#arrow)"/>
+  <path d="M400 145 550 34" fill="none" stroke="#d45a50" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+  <path d="M400 102a43 43 0 0 0-35 18" fill="none" stroke="#d99a25" stroke-width="3"/><path d="M400 192a48 48 0 0 1 26-40" fill="none" stroke="#168d78" stroke-width="3"/>
+  <text x="297" y="114" fill="#885c14" font-family="sans-serif" font-size="18" font-weight="700">θ₁</text><text x="425" y="190" fill="#147764" font-family="sans-serif" font-size="18" font-weight="700">θ₂</text>
+  <text x="42" y="55" fill="#31516f" font-family="sans-serif" font-size="17">Aire · n₁</text><text x="42" y="244" fill="#31516f" font-family="sans-serif" font-size="17">Vidrio · n₂ &gt; n₁</text>
+  <text x="503" y="83" fill="#a8423b" font-family="sans-serif" font-size="14">reflejado</text><text x="487" y="234" fill="#147764" font-family="sans-serif" font-size="14">refractado</text>
+</svg>

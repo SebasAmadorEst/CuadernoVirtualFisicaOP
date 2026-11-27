@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 280" role="img" aria-labelledby="t d">
+  <title id="t">Espejo convexo</title><desc id="d">Los rayos reflejados divergen y sus prolongaciones se encuentran detrás del espejo en una imagen virtual.</desc>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#e2a02a"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#d45a50"/></marker></defs>
+  <rect width="800" height="280" rx="18" fill="#f8fbff"/><path d="M65 190h660" stroke="#71889d" stroke-width="2"/>
+  <path d="M520 55Q555 190 520 265" fill="none" stroke="#155b91" stroke-width="7" stroke-linecap="round"/>
+  <path d="M190 190v-118" stroke="#164f80" stroke-width="4"/><path d="m190 72-8 13h16z" fill="#164f80"/><text x="164" y="58" fill="#31516f" font-family="sans-serif" font-size="15">objeto</text>
+  <path d="M190 72 520 108 740 80" fill="none" stroke="#e2a02a" stroke-width="4" marker-end="url(#a)"/><path d="M520 108 740 80" fill="none" stroke="#d45a50" stroke-width="4" marker-end="url(#b)"/>
+  <path d="M520 108 370 72" fill="none" stroke="#a875bf" stroke-width="3" stroke-dasharray="7 6"/><path d="M520 151 740 220" fill="none" stroke="#d45a50" stroke-width="3"/>
+  <path d="M370 190v-45" stroke="#9869b0" stroke-width="4" stroke-dasharray="6 4"/><path d="M395 190v-85M435 190v-135" stroke="#9aaaba" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <text x="363" y="134" fill="#80579b" font-family="sans-serif" font-size="15">F</text><text x="428" y="48" fill="#536d85" font-family="sans-serif" font-size="15">C</text><text x="561" y="197" fill="#31516f" font-family="sans-serif" font-size="14">espejo convexo</text><text x="324" y="216" fill="#80579b" font-family="sans-serif" font-size="13">imagen virtual</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" role="img" aria-labelledby="t d">
+  <title id="t">Reflexión interna total</title><desc id="d">El ángulo crítico produce un rayo rasante y un ángulo de incidencia mayor produce reflexión total.</desc>
+  <rect width="800" height="270" rx="18" fill="#eaf6ff"/><path d="M24 96h752" stroke="#7189a2" stroke-width="3"/><path d="M400 24v226" stroke="#899dad" stroke-width="2" stroke-dasharray="7 7"/>
+  <text x="48" y="58" fill="#31516f" font-family="sans-serif" font-size="16">n₁ mayor</text><text x="48" y="236" fill="#31516f" font-family="sans-serif" font-size="16">n₂ menor</text>
+  <path d="M230 225 400 96" stroke="#e2a02a" stroke-width="5"/><path d="M400 96 586 96" stroke="#198d78" stroke-width="5"/><path d="M400 96 570 222" stroke="#d45a50" stroke-width="5"/>
+  <path d="M400 96 580 30" stroke="#cf5a51" stroke-width="4" stroke-dasharray="8 6"/>
+  <text x="323" y="132" fill="#9a6715" font-family="sans-serif" font-size="15" font-weight="700">θc</text><text x="493" y="83" fill="#147764" font-family="sans-serif" font-size="14">rasante</text><text x="567" y="211" fill="#a8423b" font-family="sans-serif" font-size="14">θ₁ &gt; θc</text>
+</svg>

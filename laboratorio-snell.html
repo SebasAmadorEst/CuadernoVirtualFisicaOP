@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f2">
+  <meta name="description" content="Laboratorio virtual avanzado de óptica geométrica: ley de Snell, reflexión interna total, ecuaciones de Fresnel y análisis de datos.">
+  <title>Laboratorio de Snell | Física III · Óptica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/laboratorio-snell.css">
+</head>
+<body>
+  <header class="lab-nav">
+    <a class="lab-brand" href="index.html#pagina-6" aria-label="Volver al cuaderno de Óptica">
+      <span class="brand-mark">Ó</span>
+      <span>Física III <small>ÓPTICA · LABORATORIO</small></span>
+    </a>
+    <div class="nav-meta"><span class="live-dot" aria-hidden="true"></span><span id="liveStatus">SIMULACIÓN LISTA</span></div>
+    <nav class="nav-actions" aria-label="Acciones del laboratorio">
+      <a class="nav-btn" href="index.html#pagina-6">← Volver al cuaderno</a>
+      <button class="nav-btn" id="exportCsv" type="button">Exportar datos CSV</button>
+      <button class="nav-btn primary" id="btnFullscreen" type="button">Pantalla completa</button>
+    </nav>
+  </header>
+
+  <main class="lab-layout">
+    <section class="lab-hero">
+      <img class="hero-image" src="imagenes/laboratorio-optica-ai.jpg" alt="Fondo oscuro de laboratorio con un haz láser que se refracta en una cubeta de agua">
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">LABORATORIO VIRTUAL 01 <span>/</span> ÓPTICA GEOMÉTRICA</p>
+        <h1>La luz cambia de medio.<br><em>¿Qué puedes medir?</em></h1>
+        <p>Explora la refracción, predice el ángulo transmitido y conecta la ley de Snell con la intensidad reflejada en la interfaz.</p>
+        <div class="hero-tags"><span>SNELL-DESCARTES</span><span>FRESNEL</span><span>REFLEXIÓN INTERNA TOTAL</span></div>
+      </div>
+      <div class="hero-readout"><span>LONGITUD DE ONDA</span><strong id="heroWavelength">550 <small>nm</small></strong></div>
+    </section>
+
+    <section class="lab-heading">
+      <div>
+        <p class="eyebrow">01 <span>/</span> MODELO ÓPTICO</p>
+        <h2>Simulación de una interfaz plana</h2>
+        <p class="intro">Ajusta los medios, la longitud de onda y la incidencia. El diagrama y las magnitudes de Fresnel se actualizan en tiempo real.</p>
+      </div>
+      <div class="status-readout"><span>INCIDENCIA</span><strong id="readoutIncidence">40.0 <small>°</small></strong></div>
+    </section>
+
+    <div class="workspace">
+      <section class="visual-column" aria-label="Visualización y análisis">
+        <section class="instrument-panel">
+          <div class="panel-heading">
+            <div><span class="section-index">A</span><h2>Rayos en la frontera</h2></div>
+            <div class="transport-controls">
+              <button id="toggleAnimation" class="icon-action" type="button" aria-label="Pausar animación" title="Pausar animación">Ⅱ</button>
+              <button id="resetSimulation" class="icon-action" type="button" aria-label="Restablecer simulación" title="Restablecer simulación">↺</button>
+            </div>
+          </div>
+          <canvas id="rayCanvas" aria-label="Diagrama interactivo de los rayos incidente, reflejado y refractado"></canvas>
+          <div class="ray-legend">
+            <span><i class="legend-ray incident"></i>Incidente</span>
+            <span><i class="legend-ray reflected"></i>Reflejado</span>
+            <span><i class="legend-ray transmitted"></i>Transmitido</span>
+            <span><i class="legend-ray normal"></i>Normal</span>
+          </div>
+          <div class="ray-readouts">
+            <div><span>θ₂ TRANSMITIDO</span><strong id="theta2Value">—</strong></div>
+            <div><span>θ CRÍTICO</span><strong id="criticalValue">—</strong></div>
+            <div><span>θ BREWSTER</span><strong id="brewsterValue">—</strong></div>
+            <div><span>ESTADO DE INTERFAZ</span><strong id="interfaceState">Refracción</strong></div>
+          </div>
+        </section>
+
+        <div class="analysis-grid">
+          <section class="instrument-panel chart-panel">
+            <div class="panel-heading">
+              <div><span class="section-index">B</span><h2>Reflectancia vs. incidencia</h2></div>
+              <span class="panel-note">Ecuaciones de Fresnel · potencia</span>
+            </div>
+            <canvas id="reflectanceCanvas" aria-label="Gráfica de reflectancia s, p y no polarizada según el ángulo de incidencia"></canvas>
+            <div class="curve-legend"><span><i class="curve-dot curve-s"></i>Rₛ</span><span><i class="curve-dot curve-p"></i>Rₚ</span><span><i class="curve-dot curve-average"></i>R no polarizada</span></div>
+          </section>
+          <section class="instrument-panel interpretation-panel">
+            <div class="panel-heading"><div><span class="section-index">C</span><h2>Lectura física</h2></div></div>
+            <div class="interpretation-body">
+              <div class="power-meter">
+                <div class="power-label"><span>Potencia reflejada</span><strong id="reflectanceValue">—</strong></div>
+                <div class="meter-track"><span id="reflectanceBar" class="meter-reflected"></span></div>
+                <div class="power-label"><span>Potencia transmitida</span><strong id="transmittanceValue">—</strong></div>
+                <div class="meter-track"><span id="transmittanceBar" class="meter-transmitted"></span></div>
+              </div>
+              <dl class="fresnel-values">
+                <div><dt>Coeficiente s, Rₛ</dt><dd id="rsValue">—</dd></div>
+                <div><dt>Coeficiente p, Rₚ</dt><dd id="rpValue">—</dd></div>
+                <div><dt>Intensidad transmitida</dt><dd id="intensityValue">—</dd></div>
+                <div><dt>Balance R + T</dt><dd id="energyBalance">—</dd></div>
+              </dl>
+              <p id="physicsNote" class="physics-note" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+
+        <section class="instrument-panel data-panel">
+          <div class="panel-heading data-heading">
+            <div><span class="section-index">D</span><h2>Registro experimental</h2><p>Construye una serie y estima n₂/n₁ con la pendiente de sin θ₁ frente a sin θ₂.</p></div>
+            <div class="data-actions">
+              <button id="recordMeasurement" class="action-btn primary-action" type="button">＋ Registrar punto</button>
+              <button id="recordSeries" class="action-btn" type="button">Registrar serie 10°–50°</button>
+              <button id="clearMeasurements" class="action-btn subtle-action" type="button">Limpiar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>λ (nm)</th><th>n₁</th><th>n₂</th><th>θ₁</th><th>θ₂</th><th>Pol.</th><th>R (%)</th><th>I transmitida</th><th>Δ Snell</th></tr></thead>
+              <tbody id="measurementRows"><tr class="empty-row"><td colspan="10">Ajusta los parámetros y registra mediciones para iniciar el análisis.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="regression-summary">
+            <div><span>PENDIENTE EXPERIMENTAL</span><strong id="slopeValue">—</strong></div>
+            <div><span>VALOR TEÓRICO n₂/n₁</span><strong id="theorySlope">—</strong></div>
+            <div><span>DIFERENCIA RELATIVA</span><strong id="slopeError">—</strong></div>
+            <p id="dataStatus" role="status">Registra al menos tres ángulos para estimar la pendiente.</p>
+          </div>
+          <canvas id="snellFitCanvas" aria-label="Gráfica experimental de seno del ángulo de incidencia frente al seno del ángulo transmitido, con ajuste lineal"></canvas>
+        </section>
+
+        <section class="procedure-grid" aria-label="Guía de trabajo">
+          <article class="procedure-card">
+            <span class="section-index">PROTOCOLO</span>
+            <h2>Una medición reproducible</h2>
+            <ol>
+              <li>Selecciona un par de medios y mantén fija la longitud de onda.</li>
+              <li>Registra cinco ángulos de incidencia, sin cambiar la geometría.</li>
+              <li>Compara los ángulos, el balance de potencia y la pendiente experimental.</li>
+              <li>Repite invirtiendo el sentido de propagación y contrasta la reversibilidad.</li>
+            </ol>
+          </article>
+          <article class="procedure-card">
+            <span class="section-index">PREGUNTAS DE ANÁLISIS</span>
+            <h2>Explica lo que observas</h2>
+            <details><summary>¿Por qué cambia θ₂ al variar el color?</summary><p>En un material dispersivo, el índice depende de la longitud de onda. Como la frecuencia se conserva al cruzar la interfaz, el cambio de índice altera la rapidez, la longitud de onda y el ángulo transmitido.</p></details>
+            <details><summary>¿Qué significa alcanzar el ángulo crítico?</summary><p>Para n₁ &gt; n₂, el ángulo transmitido llega a 90°. Al superar ese límite no existe una onda transmitida propagante y ocurre reflexión interna total.</p></details>
+            <details><summary>¿Por qué Rₚ se anula en Brewster?</summary><p>En el modelo de medios dieléctricos ideales, el rayo reflejado y el transmitido son perpendiculares en ese ángulo; la componente p no se refleja.</p></details>
+          </article>
+        </section>
+      </section>
+
+      <aside class="control-panel" aria-label="Parámetros experimentales">
+        <div class="control-head">
+          <div><p class="eyebrow">BANCO ÓPTICO</p><h2>Configura el experimento</h2></div>
+          <span class="tune-mark" aria-hidden="true">⌁</span>
+        </div>
+        <div class="preset-list" aria-label="Montajes predefinidos">
+          <button type="button" data-preset="air-water">Aire → agua</button>
+          <button type="button" data-preset="air-glass">Aire → vidrio</button>
+          <button type="button" data-preset="water-air">Agua → aire · θc</button>
+          <button type="button" data-preset="glass-air">Vidrio → aire · RIT</button>
+        </div>
+        <div class="parameter-list">
+          <label class="parameter" for="medium1">
+            <span class="parameter-label">Medio incidente <i>n₁</i></span>
+            <select id="medium1">
+              <option value="air">Aire</option><option value="water">Agua</option><option value="glass">Vidrio crown</option><option value="acrylic">Acrílico</option><option value="diamond">Diamante</option><option value="custom">Personalizado</option>
+            </select>
+          </label>
+          <label class="parameter" for="medium2">
+            <span class="parameter-label">Medio transmitido <i>n₂</i></span>
+            <select id="medium2">
+              <option value="air">Aire</option><option value="water" selected>Agua</option><option value="glass">Vidrio crown</option><option value="acrylic">Acrílico</option><option value="diamond">Diamante</option><option value="custom">Personalizado</option>
+            </select>
+          </label>
+          <label class="parameter custom-index hidden" id="custom1Wrap" for="customN1">Índice personalizado n₁<input id="customN1" type="number" min="1" max="3" step="0.001" value="1.200"></label>
+          <label class="parameter custom-index hidden" id="custom2Wrap" for="customN2">Índice personalizado n₂<input id="customN2" type="number" min="1" max="3" step="0.001" value="1.600"></label>
+          <label class="parameter" for="incidenceRange">
+            <span class="parameter-label">Ángulo de incidencia θ₁ <output id="incidenceOutput">40.0°</output></span>
+            <input id="incidenceRange" type="range" min="0" max="89.5" step="0.1" value="40">
+          </label>
+          <label class="parameter" for="wavelengthRange">
+            <span class="parameter-label">Longitud de onda λ <output id="wavelengthOutput">550 nm</output></span>
+            <input id="wavelengthRange" type="range" min="380" max="700" step="1" value="550">
+          </label>
+          <label class="parameter" for="polarization">
+            <span class="parameter-label">Polarización</span>
+            <select id="polarization"><option value="unpolarized">No polarizada</option><option value="s">s · perpendicular</option><option value="p">p · paralela</option></select>
+          </label>
+          <label class="parameter" for="incidentIntensity">
+            <span class="parameter-label">Intensidad incidente <output id="intensityOutput">10.0 mW/cm²</output></span>
+            <input id="incidentIntensity" type="range" min="0.5" max="50" step="0.5" value="10">
+          </label>
+        </div>
+        <div class="parameter-hint">Los índices de agua, vidrio, acrílico y diamante varían con λ mediante una aproximación de Cauchy. El índice del modo personalizado se mantiene fijo.</div>
+        <div class="control-equation">
+          <span>RELACIONES DEL MODELO</span>
+          <strong>n₁ sin θ₁ = n₂ sin θ₂</strong>
+          <small>R + T = 1 · medios ideales sin absorción</small>
+        </div>
+      </aside>
+    </div>
+    <footer class="lab-footer"><span>FÍSICA III <i>/</i> ÓPTICA GEOMÉTRICA</span><span>Modelo ideal: interfaz plana, medios isotrópicos y no absorbentes.</span></footer>
+  </main>
+  <script src="js/laboratorio-snell.js"></script>
+</body>
+</html>
