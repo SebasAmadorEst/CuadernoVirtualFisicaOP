@@ -15,19 +15,6 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { min-width: 320px; background: var(--paper); }
-.math-fraction {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: stretch;
-  margin: 0 .06em;
-  font-size: .9em;
-  line-height: 1.05;
-  text-align: center;
-  vertical-align: middle;
-  white-space: nowrap;
-}
-.math-fraction > :first-child { padding: 0 .15em .06em; }
-.math-fraction > :last-child { padding: .06em .15em 0; border-top: 1px solid currentColor; }
 body {
   min-width: 320px;
   margin: 0;

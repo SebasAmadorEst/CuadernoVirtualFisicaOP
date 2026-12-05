@@ -1,9 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" role="img" aria-labelledby="t d">
-  <title id="t">Aberración esférica</title><desc id="d">Rayos paraxiales y marginales reflejados por un espejo cóncavo alcanzan el eje en focos distintos.</desc>
-  <rect width="800" height="250" rx="18" fill="#f8fbff"/><path d="M48 154h690" stroke="#8195a8" stroke-width="2"/>
-  <path d="M650 52Q590 154 650 236" fill="none" stroke="#155b91" stroke-width="7"/>
-  <path d="M105 64H640L390 154" fill="none" stroke="#e3a32f" stroke-width="3"/><path d="M105 154H640L390 154" fill="none" stroke="#178c78" stroke-width="3"/><path d="M105 224H640L515 154" fill="none" stroke="#d45a50" stroke-width="3"/>
-  <path d="M390 135v38M515 135v38" stroke="#465f78" stroke-width="2"/><circle cx="390" cy="154" r="5" fill="#178c78"/><circle cx="515" cy="154" r="5" fill="#d45a50"/>
-  <text x="363" y="126" fill="#147764" font-family="sans-serif" font-size="14">F paraxial</text><text x="500" y="126" fill="#a8433c" font-family="sans-serif" font-size="14">F marginal</text>
-  <text x="94" y="42" fill="#986e1e" font-family="sans-serif" font-size="13">Rayos marginales</text><text x="95" y="181" fill="#147764" font-family="sans-serif" font-size="13">Rayo paraxial</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title description">
+  <title id="title">Aberración esférica en un espejo cóncavo</title>
+  <desc id="description">Los rayos paraxiales y marginales inciden en la superficie del espejo y se enfocan en puntos distintos. El rayo marginal se enfoca más cerca del vértice.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#eef5f8"/></linearGradient>
+    <linearGradient id="mirror" x2="1"><stop stop-color="#173f68"/><stop offset=".55" stop-color="#3983a0"/><stop offset="1" stop-color="#d7eff2"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#7090a4" stroke-opacity=".065"/></pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <marker id="goldArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#d99a25"/></marker>
+    <marker id="coralArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#d45a50"/></marker>
+    <marker id="greenArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#168b68"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="280" rx="14" fill="url(#background)" stroke="#dce6ed"/>
+  <rect x="10" y="10" width="780" height="280" rx="14" fill="url(#grid)"/>
+  <rect x="28" y="25" width="183" height="26" rx="5" fill="#edf6f1" stroke="#dcece4"/>
+  <text x="42" y="43" fill="#315b4d" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1">ABERRACIÓN ESFÉRICA</text>
+  <path d="M35 170h727" stroke="#71889d" stroke-width="1.8"/>
+  <path d="M621.8 40Q678.2 170 621.8 300" fill="none" stroke="url(#mirror)" stroke-width="11" stroke-linecap="round"/>
+  <path d="M621.8 40Q678.2 170 621.8 300" fill="none" stroke="#eefaff" stroke-width="2.5" stroke-linecap="round"/>
+
+  <path d="M80 70 633.3 70" stroke="#e2a02a" stroke-opacity=".2" stroke-width="10" filter="url(#glow)"/>
+  <path d="M80 70 633.3 70" fill="none" stroke="#d99a25" stroke-width="3.2" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+  <path d="M633.3 70 445 284.6" stroke="#d45a50" stroke-opacity=".2" stroke-width="10" filter="url(#glow)"/>
+  <path d="M633.3 70 445 284.6" fill="none" stroke="#d45a50" stroke-width="3.2" stroke-linecap="round" marker-end="url(#coralArrow)"/>
+
+  <path d="M80 125 646.6 125" stroke="#168b68" stroke-opacity=".2" stroke-width="10" filter="url(#glow)"/>
+  <path d="M80 125 646.6 125" fill="none" stroke="#168b68" stroke-width="3.2" stroke-linecap="round" marker-end="url(#greenArrow)"/>
+  <path d="M646.6 125 410 185.5" stroke="#168b68" stroke-opacity=".2" stroke-width="10" filter="url(#glow)"/>
+  <path d="M646.6 125 410 185.5" fill="none" stroke="#168b68" stroke-width="3.2" stroke-linecap="round" marker-end="url(#greenArrow)"/>
+
+  <path d="M545 145v50M470 145v50" stroke="#8296a8" stroke-width="1.3" stroke-dasharray="4 5"/>
+  <circle cx="545" cy="170" r="5" fill="#d45a50" stroke="#fff" stroke-width="2"/>
+  <circle cx="470" cy="170" r="5" fill="#168b68" stroke="#fff" stroke-width="2"/>
+  <circle cx="650" cy="170" r="4" fill="#1677a8"/>
+  <g font-family="sans-serif" font-size="11">
+    <text x="93" y="60" fill="#986e22" font-weight="700">Rayo marginal</text>
+    <text x="93" y="116" fill="#147764" font-weight="700">Rayo paraxial</text>
+    <text x="512" y="148" fill="#a8433c" font-weight="700">F marginal</text>
+    <text x="437" y="148" fill="#147764" font-weight="700">F paraxial</text>
+    <text x="643" y="190" fill="#31516f">V</text>
+    <text x="536" y="238" fill="#536d85" font-size="10">El marginal enfoca más cerca del espejo</text>
+  </g>
 </svg>

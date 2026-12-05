@@ -116,15 +116,27 @@ function updateReadouts(state) {
   status.textContent = state.totalInternalReflection ? 'REFLEXIÓN INTERNA TOTAL' : 'SIMULACIÓN ACTIVA';
   const note = document.getElementById('physicsNote');
   if (state.totalInternalReflection) {
-    note.textContent = `θ₁ supera el ángulo crítico de ${formatDegrees(state.critical)}. En este modelo ideal no hay potencia transmitida propagante; toda la potencia se refleja.`;
+    note.innerHTML = `\\(\\theta_1>\\theta_c=${formatDegrees(state.critical)}\\). En este modelo ideal no hay potencia transmitida propagante; toda la potencia se refleja.`;
   } else if (state.critical !== null && Math.abs(state.angleDegrees - state.critical * 180 / Math.PI) < .35) {
-    note.textContent = 'Incidencia crítica: el rayo transmitido es rasante a la interfaz. Al aumentar θ₁ aparece reflexión interna total.';
+    note.innerHTML = 'Incidencia crítica: \\(\\theta_1=\\theta_c\\); el rayo transmitido es rasante a la interfaz. Al aumentar \\(\\theta_1\\) aparece reflexión interna total.';
   } else if (state.polarization === 'p' && Math.abs(state.angleDegrees - state.brewster * 180 / Math.PI) < .5) {
-    note.textContent = 'Cerca del ángulo de Brewster la reflectancia p se anula: la luz reflejada queda linealmente polarizada.';
+    note.innerHTML = 'Cerca del ángulo de Brewster se cumple \\(R_p\\approx0\\): la luz reflejada queda linealmente polarizada.';
   } else {
     const direction = state.n2 > state.n1 ? 'hacia la normal' : state.n2 < state.n1 ? 'alejándose de la normal' : 'sin desviación angular';
-    note.textContent = `θ₂ = ${formatDegrees(state.theta2)}. El rayo transmitido se propaga ${direction}. Para medios ideales, la suma de las fracciones reflejada y transmitida es 1.`;
+    note.innerHTML = `\\(\\theta_2=${formatDegrees(state.theta2)}\\). El rayo transmitido se propaga ${direction}. Para medios ideales, \\(R+T=1\\).`;
   }
+  typesetPhysicsNote(note);
+}
+
+function typesetPhysicsNote(note) {
+  const mathJax = window.MathJax;
+  if (!mathJax?.typesetPromise || !mathJax.startup?.promise) return;
+  mathJax.startup.promise
+    .then(() => {
+      mathJax.typesetClear([note]);
+      return mathJax.typesetPromise([note]);
+    })
+    .catch(error => console.error('No fue posible presentar las fórmulas LaTeX.', error));
 }
 
 function fitCanvas(canvas, context) {
@@ -147,13 +159,21 @@ function rayColor(wavelength) {
 
 function drawArrow(context, startX, startY, endX, endY, color, width = 3) {
   const angle = Math.atan2(endY - startY, endX - startX);
+  context.save();
   context.strokeStyle = color;
   context.fillStyle = color;
-  context.lineWidth = width;
+  context.lineWidth = width + 3;
+  context.globalAlpha = 0.18;
+  context.shadowColor = color;
+  context.shadowBlur = 9;
   context.lineCap = 'round';
   context.beginPath();
   context.moveTo(startX, startY);
   context.lineTo(endX, endY);
+  context.stroke();
+  context.shadowBlur = 0;
+  context.globalAlpha = 1;
+  context.lineWidth = width;
   context.stroke();
   context.beginPath();
   context.moveTo(endX, endY);
@@ -161,6 +181,7 @@ function drawArrow(context, startX, startY, endX, endY, color, width = 3) {
   context.lineTo(endX - 10 * Math.cos(angle + .42), endY - 10 * Math.sin(angle + .42));
   context.closePath();
   context.fill();
+  context.restore();
 }
 
 function drawRayDiagram(state) {
@@ -182,16 +203,29 @@ function drawRayDiagram(state) {
   context.fillRect(0, 0, width, interfaceY);
   context.fillStyle = lower;
   context.fillRect(0, interfaceY, width, height - interfaceY);
+  context.save();
+  context.strokeStyle = 'rgba(57, 103, 140, .055)';
+  context.lineWidth = 1;
+  for (let x = 20; x < width; x += 34) {
+    context.beginPath(); context.moveTo(x, 12); context.lineTo(x, height - 12); context.stroke();
+  }
+  context.restore();
 
   context.fillStyle = '#62777c';
   context.font = '500 11px "DM Mono", monospace';
   context.fillText(`${materialLabel(elements.medium1.value)} · n₁ = ${state.n1.toFixed(4)}`, 16, 23);
   context.fillText(`${materialLabel(elements.medium2.value)} · n₂ = ${state.n2.toFixed(4)}`, 16, height - 15);
-  context.strokeStyle = 'rgba(77, 104, 109, .35)';
-  context.lineWidth = 1.5;
+  context.strokeStyle = '#6d8da0';
+  context.lineWidth = 3;
   context.beginPath();
   context.moveTo(0, interfaceY);
   context.lineTo(width, interfaceY);
+  context.stroke();
+  context.strokeStyle = 'rgba(255,255,255,.9)';
+  context.lineWidth = 1;
+  context.beginPath();
+  context.moveTo(0, interfaceY + 2);
+  context.lineTo(width, interfaceY + 2);
   context.stroke();
   context.save();
   context.setLineDash([5, 5]);
@@ -201,6 +235,9 @@ function drawRayDiagram(state) {
   context.lineTo(interfaceX, height - 15);
   context.stroke();
   context.restore();
+  context.fillStyle = '#62777c';
+  context.font = '9px "DM Mono", monospace';
+  context.fillText('normal', interfaceX + 7, 17);
 
   const startX = interfaceX - Math.sin(angle) * rayLength;
   const startY = interfaceY - Math.cos(angle) * rayLength;
@@ -227,13 +264,15 @@ function drawRayDiagram(state) {
     );
   }
 
-  drawAngle(context, interfaceX, interfaceY, -Math.PI / 2, -Math.PI / 2 + angle, 34, '#b58322');
+  drawAngle(context, interfaceX, interfaceY, -Math.PI / 2 - angle, -Math.PI / 2, 34, '#b58322');
+  drawAngle(context, interfaceX, interfaceY, -Math.PI / 2, -Math.PI / 2 + angle, 24, '#d45743');
   if (state.theta2 !== null) {
     drawAngle(context, interfaceX, interfaceY, Math.PI / 2 - state.theta2, Math.PI / 2, 30, '#168b68');
   }
   context.fillStyle = '#30474c';
   context.font = '600 11px "DM Mono", monospace';
   context.fillText(`θ₁ ${state.angleDegrees.toFixed(1)}°`, interfaceX - 76, interfaceY - 40);
+  context.fillText(`θᵣ ${state.angleDegrees.toFixed(1)}°`, interfaceX + 12, interfaceY - 34);
   if (state.theta2 !== null) context.fillText(`θ₂ ${(state.theta2 * 180 / Math.PI).toFixed(1)}°`, interfaceX + 12, interfaceY + 45);
   if (state.critical !== null) {
     context.fillStyle = '#75868b';

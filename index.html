@@ -4,11 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#082f62">
-  <meta name="description" content="Cuaderno interactivo de Física III sobre óptica geométrica, ley de Snell y espejos esféricos, con laboratorios virtuales y ejercicios resueltos.">
+  <meta name="description" content="Cuaderno interactivo de Física III sobre óptica geométrica y ondulatoria, ley de Snell, espejos e interferencia, con laboratorios virtuales.">
   <title>Óptica · Física III | Cuaderno interactivo</title>
   <link rel="icon" href="imagenes/portada.png">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/notebook.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      startup: { typeset: false }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
   <header class="top-navbar">
@@ -18,6 +25,7 @@
     </a>
     <nav class="top-actions" aria-label="Acciones del cuaderno">
       <a class="top-button" href="laboratorio-snell.html" aria-label="Abrir el laboratorio avanzado de Snell">Laboratorio Snell avanzado ↗</a>
+      <a class="top-button" href="./laboratorio-espejos.html" aria-label="Abrir el laboratorio de espejos">Laboratorio de espejos ↗</a>
       <button class="top-button" id="fullscreen" type="button">⛶ <span>Pantalla completa</span></button>
     </nav>
   </header>
@@ -29,8 +37,34 @@
       </section>
       <div class="notebook-spine" aria-hidden="true"></div>
 
-        <section class="page" id="pagina-1" data-title="Ruta de aprendizaje">
+        <section class="page" id="pagina-1" data-title="Índice y ruta de aprendizaje">
           <header class="page-heading"><span class="chapter-kicker">ORIENTACIÓN</span><h1>Ruta de aprendizaje</h1><p>Una guía para recorrer los fundamentos, explorar la refracción y construir imágenes con espejos curvos.</p></header>
+          <nav class="contents-index" aria-label="Índice del cuaderno">
+            <h2>Índice del cuaderno</h2>
+            <div class="contents-index-list">
+              <button type="button" data-open-page="1">1 · Índice y ruta de aprendizaje</button>
+              <button type="button" data-open-page="2">2 · Naturaleza de la luz</button>
+              <button type="button" data-open-page="3">3 · Reflexión y ángulos</button>
+              <button type="button" data-open-page="4">4 · Índice de refracción</button>
+              <button type="button" data-open-page="5">5 · Ley de Snell</button>
+              <button type="button" data-open-page="6">6 · Laboratorio de Snell</button>
+              <button type="button" data-open-page="7">7 · Reflexión interna total</button>
+              <button type="button" data-open-page="8">8 · Dispersión y color</button>
+              <button type="button" data-open-page="9">9 · Geometría de espejos</button>
+              <button type="button" data-open-page="10">10 · Ecuación del espejo</button>
+              <button type="button" data-open-page="11">11 · Espejo cóncavo</button>
+              <button type="button" data-open-page="12">12 · Espejo convexo</button>
+              <button type="button" data-open-page="13">13 · Laboratorio de espejos</button>
+              <button type="button" data-open-page="14">14 · Trazado de rayos</button>
+              <button type="button" data-open-page="15">15 · Aplicaciones y límites</button>
+              <button type="button" data-open-page="16">16 · Ejercicios resueltos</button>
+              <button type="button" data-open-page="17">17 · Práctica y evaluación</button>
+              <button type="button" data-open-page="18">18 · Glosario y formulario</button>
+              <button type="button" data-open-page="19">19 · Línea de tiempo de la óptica</button>
+              <button type="button" data-open-page="20">20 · Óptica ondulatoria</button>
+            </div>
+            <a class="contents-lab-link" href="./laboratorio-espejos.html">Abrir el laboratorio interactivo de espejos ↗</a>
+          </nav>
           <div class="callout blue"><strong>Pregunta guía</strong><p>¿Cómo predice la física la dirección de un rayo al cruzar una frontera y la posición, orientación y tamaño de una imagen reflejada?</p></div>
           <div class="grid two">
             <article class="card"><span class="card-number">01</span><h2>La luz y los rayos</h2><p>Modelo geométrico, propagación rectilínea, reflexión especular, índice de refracción y convenciones para los ángulos.</p></article>
@@ -51,18 +85,14 @@
         <section class="page" id="pagina-2" data-title="Naturaleza de la luz">
           <header class="page-heading"><span class="chapter-kicker">UNIDAD I · FUNDAMENTOS</span><h1>Naturaleza de la luz y óptica geométrica</h1><p>Cuándo resulta útil representar la radiación como rayos y qué deja fuera ese modelo.</p></header>
           <figure class="editorial-feature">
-            <img src="imagenes/Collage de óptica_ prismas, espejos y refracción-4.png" alt="Collage de experimentos de óptica con prisma, refracción en agua y espejos esféricos">
-            <figcaption>Panorama ilustrativo de fenómenos ópticos; los diagramas del cuaderno muestran el trazado geométrico con precisión.</figcaption>
+            <img src="imagenes/Collage de óptica_ prismas, espejos y refracción-4.png" alt="Ilustraciones de óptica con un prisma, refracción en agua y espejos cóncavo y convexo">
+            <figcaption>Ilustraciones de distintos fenómenos ópticos representados por el modelo geométrico de los rayos.</figcaption>
           </figure>
-          <div class="image-panel">
-            <img src="imagenes/optica-rayos.svg" alt="Haz de luz que se refleja y refracta al llegar a una superficie">
-            <p class="caption">Figura 1. En óptica geométrica, un rayo indica la dirección local de propagación de la energía luminosa.</p>
-          </div>
           <div class="grid two">
             <article class="card"><h2>Modelo de rayo</h2><p>Un rayo es una curva orientada perpendicular a los frentes de onda. En un medio uniforme, la luz se propaga en línea recta. Los rayos permiten predecir sombras, reflexión y formación de imágenes cuando las dimensiones del sistema son mucho mayores que la longitud de onda.</p></article>
             <article class="card"><h2>Lo que el modelo no describe</h2><p>La difracción, la interferencia y la polarización requieren considerar el carácter ondulatorio y, en contextos adecuados, electromagnético de la luz. Si una abertura es comparable con la longitud de onda visible, la aproximación de rayos pierde precisión.</p></article>
           </div>
-          <div class="formula-card"><span class="formula-label">En el vacío</span><span class="formula">c = 299 792 458 m·s⁻¹ ≈ 3,00 × 10⁸ m·s⁻¹</span><p>La rapidez en un material transparente es menor que c y depende del índice de refracción del material y, en general, de la longitud de onda.</p></div>
+          <div class="formula-card"><span class="formula-label">En el vacío</span><span class="formula">\[c=299\,792\,458\ \mathrm{m\,s^{-1}}\approx3{,}00\times10^8\ \mathrm{m\,s^{-1}}\]</span><p>La rapidez en un material transparente es menor que \(c\) y depende del índice de refracción del material y, en general, de la longitud de onda.</p></div>
           <div class="callout amber"><strong>Distinción importante</strong><p>La frecuencia la fija la fuente y se conserva al cruzar una frontera estacionaria. La rapidez y la longitud de onda cambian en el nuevo medio; por eso cambia la dirección del rayo.</p></div>
         </section>
 
@@ -72,8 +102,7 @@
             <img src="imagenes/Reflexión especular y difusa en laboratorio-1.png" alt="Comparación entre un haz reflejado ordenadamente por un espejo pulido y dispersado por una superficie rugosa">
             <figcaption>Una superficie lisa produce reflexión especular; las variaciones de normal en una superficie rugosa dispersan la luz.</figcaption>
           </figure>
-          <div class="image-panel compact"><img src="imagenes/reflexion.svg" alt="Diagrama rotulado de reflexión: normal, rayo incidente y rayo reflejado"><p class="caption">Figura 2. El rayo incidente, el reflejado y la normal están en un mismo plano.</p></div>
-          <div class="formula-card"><span class="formula-label">Ley de la reflexión</span><span class="formula">θᵢ = θᵣ</span><p>El rayo incidente, el reflejado y la normal están contenidos en el mismo plano. Los ángulos son no negativos y se miden con respecto a la normal local.</p></div>
+          <div class="formula-card"><span class="formula-label">Ley de la reflexión</span><span class="formula">\[\theta_i=\theta_r\]</span><p>El rayo incidente, el reflejado y la normal están contenidos en el mismo plano. Los ángulos son no negativos y se miden con respecto a la normal local.</p></div>
           <div class="grid two">
             <article class="card"><h2>Reflexión especular</h2><p>Una superficie lisa refleja rayos paralelos en direcciones ordenadas y puede formar una imagen. Una superficie rugosa refleja cada rayo según la misma ley local, pero las normales varían de punto a punto y el haz se dispersa.</p></article>
             <article class="card"><h2>Imagen en espejo plano</h2><p>La imagen es virtual, derecha y del mismo tamaño que el objeto. Está a igual distancia detrás del espejo que el objeto delante. No se puede proyectar sobre una pantalla porque los rayos no convergen físicamente en la posición aparente.</p></article>
@@ -81,7 +110,7 @@
           <div class="worked">
             <h2>Ejemplo resuelto · reflexión</h2>
             <p>Un rayo llega con un ángulo de 37° respecto a la normal. ¿Cuál es el ángulo entre el rayo incidente y el reflejado?</p>
-            <ol><li>Por reflexión, θᵣ = θᵢ = 37°.</li><li>El ángulo entre ambos rayos es 37° + 37°.</li><li><b>Resultado:</b> 74°. Si el ángulo dado se hubiera medido desde el espejo, primero habría que usar su complementario.</li></ol>
+            <ol><li>Por reflexión, \(\theta_r=\theta_i=37^\circ\).</li><li>El ángulo entre ambos rayos es \(37^\circ+37^\circ\).</li><li><b>Resultado:</b> \(74^\circ\). Si el ángulo dado se hubiera medido desde el espejo, primero habría que usar su complementario.</li></ol>
           </div>
         </section>
 
@@ -91,10 +120,10 @@
             <img src="imagenes/Ondas de Luz Bajo el Agua-2.png" alt="Representación conceptual de frentes de onda luminosa al cruzar la superficie del agua">
             <figcaption>Visualización conceptual de la luz al entrar en otro medio: la frecuencia se conserva, mientras cambian la rapidez y la longitud de onda.</figcaption>
           </figure>
-          <div class="formula-card"><span class="formula-label">Índice de refracción absoluto</span><span class="formula">n = <span class="math-fraction" role="math" aria-label="c sobre v"><span>c</span><span>v</span></span></span><p>n es adimensional; c es la rapidez de la luz en el vacío y v su rapidez de fase en el medio. Para medios transparentes ordinarios, n ≥ 1.</p></div>
+          <div class="formula-card"><span class="formula-label">Índice de refracción absoluto</span><span class="formula">\[n=\frac{c}{v}\]</span><p>\(n\) es adimensional; \(c\) es la rapidez de la luz en el vacío y \(v\) su rapidez de fase en el medio. Para medios transparentes ordinarios, \(n\ge1\).</p></div>
           <div class="grid two">
-            <article class="card"><h2>Al cruzar una interfaz</h2><p>La frecuencia f permanece constante. Como v = fλ, si la rapidez disminuye también disminuye la longitud de onda. La fase debe ser continua en la frontera, lo que conecta las direcciones de propagación a ambos lados.</p></article>
-            <article class="card"><h2>Índice relativo</h2><p>Para un rayo que pasa del medio 1 al medio 2, el índice relativo es n₂₁ = <span class="math-fraction" role="math" aria-label="n dos sobre n uno"><span>n₂</span><span>n₁</span></span> = <span class="math-fraction" role="math" aria-label="v uno sobre v dos"><span>v₁</span><span>v₂</span></span>. Si n₂ &gt; n₁, la luz viaja más lentamente en el medio 2.</p></article>
+            <article class="card"><h2>Al cruzar una interfaz</h2><p>La frecuencia \(f\) permanece constante. Como \(v=f\lambda\), si la rapidez disminuye también disminuye la longitud de onda. La fase debe ser continua en la frontera, lo que conecta las direcciones de propagación a ambos lados.</p></article>
+            <article class="card"><h2>Índice relativo</h2><p>Para un rayo que pasa del medio 1 al medio 2, el índice relativo es \(n_{21}=\frac{n_2}{n_1}=\frac{v_1}{v_2}\). Si \(n_2&gt;n_1\), la luz viaja más lentamente en el medio 2.</p></article>
           </div>
           <div class="table-wrap"><table><caption>Valores aproximados en luz visible (varían con λ, temperatura y composición)</caption><thead><tr><th>Material</th><th>Índice n aproximado</th><th>Consecuencia óptica</th></tr></thead><tbody><tr><td>Aire seco</td><td>1,0003</td><td>Muy cercano al vacío</td></tr><tr><td>Agua</td><td>1,33</td><td>Desvía rayos al entrar desde aire</td></tr><tr><td>Etanol</td><td>1,36</td><td>Similar al agua, algo mayor n</td></tr><tr><td>Vidrio crown</td><td>1,52</td><td>Valor típico; depende del tipo de vidrio</td></tr><tr><td>Vidrio flint</td><td>1,6–1,8</td><td>Dispersión usualmente mayor</td></tr><tr><td>Diamante</td><td>2,42</td><td>Gran refracción y ángulo crítico pequeño</td></tr></tbody></table></div>
           <div class="note"><b>Precisión científica:</b> estos datos son orientativos, no constantes universales del material. Para experimentos cuantitativos se debe especificar longitud de onda y condiciones ambientales.</div>
@@ -103,15 +132,14 @@
         <section class="page" id="pagina-5" data-title="Ley de Snell">
           <header class="page-heading"><span class="chapter-kicker">UNIDAD II · PRINCIPIO Y LEY</span><h1>Ley de Snell-Descartes</h1><p>La geometría de fase en la frontera fija la relación entre los ángulos de ambos rayos.</p></header>
           <figure class="editorial-feature">
-            <img src="imagenes/Refracción de luz en agua-1.png" alt="Rayo de luz que incide sobre la superficie del agua y cambia de dirección">
-            <figcaption>Visualización de la refracción en una interfaz aire-agua; el diagrama siguiente representa los rayos y la normal.</figcaption>
+            <img src="imagenes/Refracción de luz en agua-1.png" alt="Ilustración de un rayo láser que se refracta al entrar en agua">
+            <figcaption>Ilustración de la refracción en agua; los ángulos se miden desde la normal.</figcaption>
           </figure>
-          <div class="image-panel compact"><img src="imagenes/ley-snell.svg" alt="Rayo de luz al pasar de un medio de menor índice a otro de mayor índice"><p class="caption">Figura 3. Al pasar a un índice mayor, el rayo se desvía hacia la normal.</p></div>
-          <div class="formula-card prominent"><span class="formula-label">Ley de la refracción</span><span class="formula">n₁ sin θ₁ = n₂ sin θ₂</span><p>θ₁ y θ₂ se miden desde la normal en los medios 1 y 2, respectivamente. Esta relación se aplica a una interfaz plana entre medios isotrópicos.</p></div>
+          <div class="formula-card prominent"><span class="formula-label">Ley de la refracción</span><span class="formula">\[n_1\sin\theta_1=n_2\sin\theta_2\]</span><p>\(\theta_1\) y \(\theta_2\) se miden desde la normal en los medios 1 y 2, respectivamente. Esta relación se aplica a una interfaz plana entre medios isotrópicos.</p></div>
           <h2 class="section-title">Lectura física del resultado</h2>
           <ul class="check-list"><li>Si n₂ &gt; n₁ y la transmisión existe, entonces θ₂ &lt; θ₁: el rayo se acerca a la normal.</li><li>Si n₂ &lt; n₁, entonces θ₂ &gt; θ₁: el rayo se aleja de la normal.</li><li>Si θ₁ = 0°, no hay desviación angular: el rayo atraviesa la frontera en dirección normal.</li><li>La trayectoria es reversible: intercambiar fuente y observador conserva la ley.</li></ul>
-          <div class="worked"><h2>Ejemplo resuelto · aire a agua</h2><p>Un rayo en aire incide sobre agua con θ₁ = 40°. Use n₁ = 1,00 y n₂ = 1,33.</p><ol><li>Despeje: sin θ₂ = (<span class="math-fraction" role="math" aria-label="n uno sobre n dos"><span>n₁</span><span>n₂</span></span>) sin θ₁.</li><li>sin θ₂ = (<span class="math-fraction" role="math" aria-label="uno coma cero cero sobre uno coma treinta y tres"><span>1,00</span><span>1,33</span></span>) sin 40° ≈ 0,483.</li><li><b>θ₂ ≈ 28,9°</b>. El ángulo menor confirma que el rayo se acerca a la normal.</li></ol></div>
-          <details class="derivation"><summary>¿Por qué aparece el seno? Una derivación con frentes de onda</summary><p>En el tiempo Δt, un extremo del frente avanza una distancia v₁Δt en el medio 1, mientras que el punto que alcanza la interfaz inicia una onda secundaria que avanza v₂Δt. Las proyecciones paralelas a la interfaz deben coincidir por continuidad de fase. La geometría da <span class="math-fraction" role="math" aria-label="seno de theta uno sobre seno de theta dos"><span>sin θ₁</span><span>sin θ₂</span></span> = <span class="math-fraction" role="math" aria-label="v uno sobre v dos"><span>v₁</span><span>v₂</span></span> = <span class="math-fraction" role="math" aria-label="n dos sobre n uno"><span>n₂</span><span>n₁</span></span>; al reorganizar se obtiene Snell.</p></details>
+          <div class="worked"><h2>Ejemplo resuelto · aire a agua</h2><p>Un rayo en aire incide sobre agua con \(\theta_1=40^\circ\). Use \(n_1=1{,}00\) y \(n_2=1{,}33\).</p><ol><li>Despeje: \(\sin\theta_2=\left(\frac{n_1}{n_2}\right)\sin\theta_1\).</li><li>\(\sin\theta_2=\left(\frac{1{,}00}{1{,}33}\right)\sin40^\circ\approx0{,}483\).</li><li><b>\(\theta_2\approx28{,}9^\circ\)</b>. El ángulo menor confirma que el rayo se acerca a la normal.</li></ol></div>
+          <details class="derivation"><summary>¿Por qué aparece el seno? Una derivación con frentes de onda</summary><p>En el tiempo \(\Delta t\), un extremo del frente avanza una distancia \(v_1\Delta t\) en el medio 1, mientras que el punto que alcanza la interfaz inicia una onda secundaria que avanza \(v_2\Delta t\). Las proyecciones paralelas a la interfaz deben coincidir por continuidad de fase. La geometría da \(\frac{\sin\theta_1}{\sin\theta_2}=\frac{v_1}{v_2}=\frac{n_2}{n_1}\); al reorganizar se obtiene Snell.</p></details>
         </section>
 
         <section class="page" id="pagina-6" data-title="Laboratorio de Snell">
@@ -120,18 +148,18 @@
             <img src="imagenes/Demostración de refracción láser en agua-3.png" alt="Montaje óptico con láser rojo, recipiente de agua y transportador para observar la refracción">
             <figcaption>Montaje experimental ilustrativo para observar y medir la refracción; los controles de esta página corresponden a una simulación.</figcaption>
           </figure>
-          <div class="lab-intro"><span class="lab-icon">⌁</span><div><b>Pregunta experimental</b><p>¿Cómo cambia θ₂ cuando modificas n₁, n₂ o θ₁? ¿Qué cociente se conserva en las mediciones?</p></div><span class="badge">SIMULACIÓN INTERACTIVA</span></div>
+          <div class="lab-intro"><span class="lab-icon">⌁</span><div><b>Pregunta experimental</b><p>¿Cómo cambia \(\theta_2\) cuando modificas \(n_1\), \(n_2\) o \(\theta_1\)? ¿Qué cociente se conserva en las mediciones?</p></div><span class="badge">SIMULACIÓN INTERACTIVA</span></div>
           <aside class="external-lab-callout">
             <div><span class="external-lab-kicker">LABORATORIO COMPLETO</span><h2>Explora Snell y Fresnel en el banco óptico</h2><p>Controla la longitud de onda y la polarización; estudia el ángulo crítico, la reflectancia y ajusta tus mediciones.</p></div>
             <a href="laboratorio-snell.html">Abrir laboratorio avanzado <span aria-hidden="true">↗</span></a>
           </aside>
           <div class="snell-lab">
             <div class="lab-controls">
-              <label>Medio incidente n₁<select id="snellN1"><option value="1">Aire · 1,00</option><option value="1.33">Agua · 1,33</option><option value="1.5">Vidrio · 1,50</option><option value="2.42">Diamante · 2,42</option><option value="custom">Personalizado</option></select></label>
-              <label class="custom-control hidden" id="customN1Wrap">n₁ personalizado<input id="customN1" type="number" min="1" max="3" step="0.01" value="1.1"></label>
-              <label>Medio transmitido n₂<select id="snellN2"><option value="1.33">Agua · 1,33</option><option value="1">Aire · 1,00</option><option value="1.5">Vidrio · 1,50</option><option value="2.42">Diamante · 2,42</option><option value="custom">Personalizado</option></select></label>
-              <label class="custom-control hidden" id="customN2Wrap">n₂ personalizado<input id="customN2" type="number" min="1" max="3" step="0.01" value="1.6"></label>
-              <label>Ángulo de incidencia θ₁ <output id="theta1Out">40°</output><input id="theta1" type="range" min="0" max="89" value="40"></label>
+              <label>Medio incidente \(n_1\)<select id="snellN1"><option value="1">Aire · 1,00</option><option value="1.33">Agua · 1,33</option><option value="1.5">Vidrio · 1,50</option><option value="2.42">Diamante · 2,42</option><option value="custom">Personalizado</option></select></label>
+              <label class="custom-control hidden" id="customN1Wrap">\(n_1\) personalizado<input id="customN1" type="number" min="1" max="3" step="0.01" value="1.1"></label>
+              <label>Medio transmitido \(n_2\)<select id="snellN2"><option value="1.33">Agua · 1,33</option><option value="1">Aire · 1,00</option><option value="1.5">Vidrio · 1,50</option><option value="2.42">Diamante · 2,42</option><option value="custom">Personalizado</option></select></label>
+              <label class="custom-control hidden" id="customN2Wrap">\(n_2\) personalizado<input id="customN2" type="number" min="1" max="3" step="0.01" value="1.6"></label>
+              <label>Ángulo de incidencia \(\theta_1\) <output id="theta1Out">40°</output><input id="theta1" type="range" min="0" max="89" value="40"></label>
               <div class="lab-readouts"><div><small>Ángulo transmitido</small><b id="theta2Read">—</b></div><div><small>Ángulo crítico</small><b id="criticalRead">No aplica</b></div><div><small>Comprobación</small><b id="snellCheck">—</b></div></div>
               <p class="lab-status" id="snellStatus" role="status">Rayo transmitido calculado con la ley de Snell.</p>
               <div class="lab-buttons"><button id="recordSnell" class="primary-button" type="button">＋ Registrar medición</button><button id="resetSnell" class="secondary-button" type="button">Reiniciar tabla</button></div>
@@ -139,8 +167,8 @@
             <div class="lab-visual"><canvas id="snellCanvas" aria-label="Diagrama interactivo del rayo incidente, reflejado y refractado"></canvas><div class="legend"><span><i class="dot incident"></i> Incidente</span><span><i class="dot reflected"></i> Reflejado</span><span><i class="dot refracted"></i> Refractado</span><span><i class="dot normal"></i> Normal</span></div></div>
           </div>
           <div class="lab-lower">
-            <div class="table-wrap"><table class="measure-table"><caption>Registro de mediciones</caption><thead><tr><th>#</th><th>n₁</th><th>θ₁</th><th>n₂</th><th>θ₂</th><th>n₁ sin θ₁</th><th>n₂ sin θ₂</th></tr></thead><tbody id="snellRows"><tr class="empty-row"><td colspan="7">Ajusta los controles y registra tu primera medición.</td></tr></tbody></table></div>
-            <aside class="lab-analysis"><h2>Analiza los datos</h2><ol><li>Registra al menos cinco ángulos para un par de medios.</li><li>Compara las dos últimas columnas y estima el error porcentual.</li><li>Cambia los medios. ¿Cuál configuración permite reflexión interna total?</li></ol><p><b>Conclusión esperada:</b> dentro de la precisión del modelo, n₁ sin θ₁ ≈ n₂ sin θ₂.</p></aside>
+            <div class="table-wrap"><table class="measure-table"><caption>Registro de mediciones</caption><thead><tr><th>#</th><th>\(n_1\)</th><th>\(\theta_1\)</th><th>\(n_2\)</th><th>\(\theta_2\)</th><th>\(n_1\sin\theta_1\)</th><th>\(n_2\sin\theta_2\)</th></tr></thead><tbody id="snellRows"><tr class="empty-row"><td colspan="7">Ajusta los controles y registra tu primera medición.</td></tr></tbody></table></div>
+            <aside class="lab-analysis"><h2>Analiza los datos</h2><ol><li>Registra al menos cinco ángulos para un par de medios.</li><li>Compara las dos últimas columnas y estima el error porcentual.</li><li>Cambia los medios. ¿Cuál configuración permite reflexión interna total?</li></ol><p><b>Conclusión esperada:</b> dentro de la precisión del modelo, \(n_1\sin\theta_1\approx n_2\sin\theta_2\).</p></aside>
           </div>
           <div class="note"><b>Seguridad conceptual:</b> la simulación no es una medición de laboratorio real. En un montaje experimental no mires directamente fuentes láser y sigue las normas de seguridad óptica.</div>
         </section>
@@ -151,22 +179,20 @@
             <img src="imagenes/Fibra óptica con luz azul neón-4.png" alt="Luz azul guiada por reflexiones internas dentro de una fibra óptica transparente">
             <figcaption>Las fibras ópticas guían la luz mediante reflexión interna total en la interfaz entre núcleo y revestimiento.</figcaption>
           </figure>
-          <div class="image-panel compact"><img src="imagenes/reflexion-total.svg" alt="Rayo en el medio denso que alcanza el ángulo crítico y se refleja internamente"><p class="caption">Figura 4. En θc el rayo refractado es rasante; para ángulos mayores no existe rayo transmitido propagante.</p></div>
-          <div class="formula-card prominent"><span class="formula-label">Ángulo crítico · solo si n₁ &gt; n₂</span><span class="formula">sin θc = <span class="math-fraction" role="math" aria-label="n dos sobre n uno"><span>n₂</span><span>n₁</span></span> &nbsp; ⇒ &nbsp; θc = arcsin(<span class="math-fraction" role="math" aria-label="n dos sobre n uno"><span>n₂</span><span>n₁</span></span>)</span><p>Para θ₁ = θc, θ₂ = 90°. Para θ₁ &gt; θc, toda la luz se refleja idealmente dentro del medio de mayor índice.</p></div>
+          <div class="formula-card prominent"><span class="formula-label">Ángulo crítico · solo si \(n_1&gt;n_2\)</span><div class="formula-stack"><span>\[\sin\theta_c=\frac{n_2}{n_1}\]</span><span>\[\theta_c=\arcsin\left(\frac{n_2}{n_1}\right)\]</span></div><p>Para \(\theta_1=\theta_c\), \(\theta_2=90^\circ\). Para \(\theta_1&gt;\theta_c\), toda la luz se refleja idealmente dentro del medio de mayor índice.</p></div>
           <div class="grid two"><article class="card"><h2>Condiciones necesarias</h2><ul><li>La luz viaja inicialmente en el medio de índice mayor.</li><li>El segundo medio tiene menor índice.</li><li>El ángulo de incidencia supera el ángulo crítico.</li></ul></article><article class="card"><h2>Usos tecnológicos</h2><p>La guía de luz en fibras ópticas se basa en reflexión interna en una interfaz núcleo-revestimiento. La geometría de aceptación y las pérdidas reales también dependen de la estructura, el material y la curvatura.</p></article></div>
-          <div class="worked"><h2>Ejemplo resuelto · vidrio a aire</h2><p>Para n₁ = 1,50 y n₂ = 1,00:</p><ol><li>sin θc = <span class="math-fraction" role="math" aria-label="uno coma cero cero sobre uno coma cincuenta"><span>1,00</span><span>1,50</span></span> = 0,6667.</li><li>θc = arcsin(0,6667).</li><li><b>θc ≈ 41,8°</b>. A 45° de incidencia ocurre reflexión interna total ideal.</li></ol></div>
-          <div class="callout amber"><strong>No confundir</strong><p>En reflexión interna total no hay un ángulo refractado real. La expresión de Snell exigiría sin θ₂ &gt; 1, imposible para una onda propagante.</p></div>
+          <div class="worked"><h2>Ejemplo resuelto · vidrio a aire</h2><p>Para \(n_1=1{,}50\) y \(n_2=1{,}00\):</p><ol><li>\(\sin\theta_c=\frac{1{,}00}{1{,}50}=0{,}6667\).</li><li>\(\theta_c=\arcsin(0{,}6667)\).</li><li><b>\(\theta_c\approx41{,}8^\circ\)</b>. A \(45^\circ\) de incidencia ocurre reflexión interna total ideal.</li></ol></div>
+          <div class="callout amber"><strong>No confundir</strong><p>En reflexión interna total no hay un ángulo refractado real. La expresión de Snell exigiría \(\sin\theta_2&gt;1\), imposible para una onda propagante.</p></div>
         </section>
 
         <section class="page" id="pagina-8" data-title="Dispersión y color">
           <header class="page-heading"><span class="chapter-kicker">UNIDAD II · DEPENDENCIA CON LA LONGITUD DE ONDA</span><h1>Dispersión, color y prismas</h1><p>En materiales dispersivos el índice depende de la longitud de onda; los colores se separan.</p></header>
           <figure class="editorial-feature">
             <img src="imagenes/Espectro de luz en laboratorio óptico-5.png" alt="Haz de luz blanca separado en colores por un prisma en un montaje de óptica">
-            <figcaption>La separación cromática del prisma ilustra la dispersión; el esquema SVG distingue con claridad el recorrido ideal de los rayos.</figcaption>
+            <figcaption>La separación cromática del prisma ilustra la dispersión y el recorrido ideal de los rayos.</figcaption>
           </figure>
-          <div class="image-panel compact"><img src="imagenes/dispersion.svg" alt="Luz blanca separada en colores al atravesar un prisma triangular"><p class="caption">Figura 5. El prisma refracta cada longitud de onda de forma distinta y dispersa la luz blanca.</p></div>
           <div class="grid two"><article class="card"><h2>Dispersión normal</h2><p>En el rango visible transparente de muchos materiales, el índice suele ser mayor para longitudes de onda más cortas. El violeta se desvía más que el rojo al atravesar un prisma con geometría usual.</p></article><article class="card"><h2>Descomposición espectral</h2><p>La luz blanca contiene un intervalo de longitudes de onda. El prisma no “crea” los colores: separa componentes que ya estaban presentes en la radiación incidente.</p></article></div>
-          <div class="formula-card"><span class="formula-label">Relación de onda</span><span class="formula">v = fλ &nbsp; y &nbsp; n(λ) = <span class="math-fraction" role="math" aria-label="c sobre v de lambda"><span>c</span><span>v(λ)</span></span></span><p>La frecuencia se conserva en una frontera estacionaria; la rapidez y la longitud de onda varían. La dependencia n(λ) modifica también el ángulo obtenido por Snell.</p></div>
+          <div class="formula-card"><span class="formula-label">Relación de onda</span><span class="formula">\[v=f\lambda\qquad\text{y}\qquad n(\lambda)=\frac{c}{v(\lambda)}\]</span><p>La frecuencia se conserva en una frontera estacionaria; la rapidez y la longitud de onda varían. La dependencia \(n(\lambda)\) modifica también el ángulo obtenido por Snell.</p></div>
           <div class="note"><b>Ejemplos:</b> arcoíris (refracción, reflexión interna y dispersión en gotas), espectrómetros de prisma, aberración cromática en lentes y selección de color en sistemas ópticos.</div>
         </section>
 
@@ -177,8 +203,8 @@
             <figcaption>Vista ilustrativa de un espejo cóncavo; consulta el esquema siguiente para identificar eje, vértice, foco y centro de curvatura.</figcaption>
           </figure>
           <div class="image-panel compact"><img src="imagenes/espejo-elementos.svg" alt="Elementos de un espejo cóncavo: eje principal, vértice, centro de curvatura y foco"><p class="caption">Figura 6. Elementos geométricos de un espejo cóncavo.</p></div>
-          <div class="table-wrap"><table><caption>Elementos y símbolos</caption><thead><tr><th>Elemento</th><th>Símbolo</th><th>Definición</th></tr></thead><tbody><tr><td>Vértice o polo</td><td>V</td><td>Punto donde el eje principal intersecta el espejo</td></tr><tr><td>Centro de curvatura</td><td>C</td><td>Centro de la esfera de la que forma parte el espejo</td></tr><tr><td>Radio de curvatura</td><td>R</td><td>Distancia VC</td></tr><tr><td>Foco paraxial</td><td>F</td><td>Punto de convergencia aproximada de rayos paralelos al eje</td></tr><tr><td>Distancia focal</td><td>f</td><td>Distancia VF; para espejo esférico paraxial, |f| = <span class="math-fraction" role="math" aria-label="R sobre dos"><span>R</span><span>2</span></span></td></tr><tr><td>Eje principal</td><td>—</td><td>Línea que pasa por V y C</td></tr></tbody></table></div>
-          <div class="callout blue"><strong>Convención de signos usada en este cuaderno</strong><p>La luz viaja de izquierda a derecha y el objeto real está delante del espejo. Para espejos cóncavos f &gt; 0; para convexos f &lt; 0. La imagen real tiene dᵢ &gt; 0 y la virtual dᵢ &lt; 0. La altura de una imagen invertida es negativa.</p></div>
+          <div class="table-wrap"><table><caption>Elementos y símbolos</caption><thead><tr><th>Elemento</th><th>Símbolo</th><th>Definición</th></tr></thead><tbody><tr><td>Vértice o polo</td><td>\(V\)</td><td>Punto donde el eje principal intersecta el espejo</td></tr><tr><td>Centro de curvatura</td><td>\(C\)</td><td>Centro de la esfera de la que forma parte el espejo</td></tr><tr><td>Radio de curvatura</td><td>\(R\)</td><td>Distancia \(VC\)</td></tr><tr><td>Foco paraxial</td><td>\(F\)</td><td>Punto de convergencia aproximada de rayos paralelos al eje</td></tr><tr><td>Distancia focal</td><td>\(f\)</td><td>Distancia \(VF\); para espejo esférico paraxial, \(\lvert f\rvert=\frac{R}{2}\)</td></tr><tr><td>Eje principal</td><td>—</td><td>Línea que pasa por \(V\) y \(C\)</td></tr></tbody></table></div>
+          <div class="callout blue"><strong>Convención de signos usada en este cuaderno</strong><p>La luz viaja de izquierda a derecha y el objeto real está delante del espejo. Para espejos cóncavos \(f&gt;0\); para convexos \(f&lt;0\). La imagen real tiene \(d_i&gt;0\) y la virtual \(d_i&lt;0\). La altura de una imagen invertida es negativa.</p></div>
         </section>
 
         <section class="page" id="pagina-10" data-title="Ecuación del espejo">
@@ -187,44 +213,50 @@
             <img src="imagenes/Espejo cóncavo enfocando rayos láser-6.png" alt="Espejo cóncavo que concentra rayos luminosos cerca de un punto focal">
             <figcaption>Ilustración del enfoque con un espejo cóncavo; el modelo paraxial y la ecuación del espejo determinan las posiciones con precisión.</figcaption>
           </figure>
-          <div class="formula-card prominent"><span class="formula-label">Ecuación del espejo</span><span class="formula"><span class="math-fraction" role="math" aria-label="uno sobre f"><span>1</span><span>f</span></span> = <span class="math-fraction" role="math" aria-label="uno sobre d sub o"><span>1</span><span>dₒ</span></span> + <span class="math-fraction" role="math" aria-label="uno sobre d sub i"><span>1</span><span>dᵢ</span></span></span><p>La ecuación es válida para rayos paraxiales, es decir, cercanos al eje y con ángulos pequeños respecto a este.</p></div>
-          <div class="grid two"><article class="card"><h2>Aumento lateral</h2><p>m = <span class="math-fraction" role="math" aria-label="h sub i sobre h sub o"><span>hᵢ</span><span>hₒ</span></span> = −<span class="math-fraction" role="math" aria-label="d sub i sobre d sub o"><span>dᵢ</span><span>dₒ</span></span>. Si m &lt; 0 la imagen está invertida; si m &gt; 0 es derecha. El valor absoluto indica el factor de escala de la imagen.</p></article><article class="card"><h2>Foco y curvatura</h2><p>Para un espejo esférico en aproximación paraxial, f = <span class="math-fraction" role="math" aria-label="R sobre dos"><span>R</span><span>2</span></span> con el signo fijado por el tipo de espejo y la convención adoptada. No debe aplicarse sin más a rayos marginales.</p></article></div>
-          <div class="worked"><h2>Ejemplo resuelto · espejo cóncavo</h2><p>Un objeto está a 30 cm de un espejo cóncavo con f = +10 cm.</p><ol><li><span class="math-fraction" role="math" aria-label="uno sobre d sub i"><span>1</span><span>dᵢ</span></span> = <span class="math-fraction" role="math" aria-label="uno sobre f"><span>1</span><span>f</span></span> − <span class="math-fraction" role="math" aria-label="uno sobre d sub o"><span>1</span><span>dₒ</span></span> = <span class="math-fraction" role="math" aria-label="uno sobre diez"><span>1</span><span>10</span></span> − <span class="math-fraction" role="math" aria-label="uno sobre treinta"><span>1</span><span>30</span></span> = <span class="math-fraction" role="math" aria-label="uno sobre quince"><span>1</span><span>15</span></span> cm⁻¹.</li><li>dᵢ = +15 cm; la imagen se forma delante del espejo y es real.</li><li>m = −<span class="math-fraction" role="math" aria-label="quince sobre treinta"><span>15</span><span>30</span></span> = −0,50. Para hₒ = 4 cm, hᵢ = −2 cm: imagen invertida y la mitad de alta.</li></ol></div>
-          <details class="derivation"><summary>Forma despejada y chequeo de unidades</summary><p>dᵢ = <span class="math-fraction" role="math" aria-label="f por d sub o sobre d sub o menos f"><span>f dₒ</span><span>dₒ − f</span></span>. Las distancias dᵢ, dₒ y f deben expresarse en las mismas unidades. La ecuación es dimensionalmente consistente porque cada término tiene unidad de longitud inversa.</p></details>
+          <div class="formula-card prominent"><span class="formula-label">Ecuación del espejo</span><span class="formula">\[\frac{1}{f}=\frac{1}{d_o}+\frac{1}{d_i}\]</span><p>La ecuación es válida para rayos paraxiales, es decir, cercanos al eje y con ángulos pequeños respecto a este.</p></div>
+          <div class="grid two"><article class="card"><h2>Aumento lateral</h2><p>\(m=\frac{h_i}{h_o}=-\frac{d_i}{d_o}\). Si \(m&lt;0\) la imagen está invertida; si \(m&gt;0\) es derecha. El valor absoluto indica el factor de escala de la imagen.</p></article><article class="card"><h2>Foco y curvatura</h2><p>Para un espejo esférico en aproximación paraxial, \(f=\frac{R}{2}\) con el signo fijado por el tipo de espejo y la convención adoptada. No debe aplicarse sin más a rayos marginales.</p></article></div>
+          <div class="worked"><h2>Ejemplo resuelto · espejo cóncavo</h2><p>Un objeto está a \(30\,\text{cm}\) de un espejo cóncavo con \(f=+10\,\text{cm}\).</p><ol><li>\(\frac{1}{d_i}=\frac{1}{f}-\frac{1}{d_o}=\frac{1}{10}-\frac{1}{30}=\frac{1}{15}\,\text{cm}^{-1}\).</li><li>\(d_i=+15\,\text{cm}\); la imagen se forma delante del espejo y es real.</li><li>\(m=-\frac{15}{30}=-0{,}50\). Para \(h_o=4\,\text{cm}\), \(h_i=-2\,\text{cm}\): imagen invertida y la mitad de alta.</li></ol></div>
+          <details class="derivation"><summary>Forma despejada y chequeo de unidades</summary><p>\(d_i=\frac{f\,d_o}{d_o-f}\). Las distancias \(d_i\), \(d_o\) y \(f\) deben expresarse en las mismas unidades. La ecuación es dimensionalmente consistente porque cada término tiene unidad de longitud inversa.</p></details>
         </section>
 
         <section class="page" id="pagina-11" data-title="Espejo cóncavo">
           <header class="page-heading"><span class="chapter-kicker">UNIDAD III · CONSTRUCCIÓN DE IMÁGENES</span><h1>Espejo cóncavo: cinco posiciones</h1><p>La ubicación del objeto respecto a C y F determina la naturaleza y el tamaño de la imagen.</p></header>
-          <div class="image-panel"><img src="imagenes/casos-concavo.svg" alt="Cinco diagramas de rayos característicos de un espejo cóncavo según la posición del objeto"><p class="caption">Figura 7. Casos paraxiales del espejo cóncavo. En C = 2F la imagen tiene el mismo tamaño.</p></div>
-          <div class="table-wrap"><table><caption>Resumen de casos para espejo cóncavo</caption><thead><tr><th>Posición del objeto</th><th>Posición de imagen</th><th>Orientación</th><th>Tamaño</th><th>Naturaleza</th></tr></thead><tbody><tr><td>dₒ &gt; 2f (más allá de C)</td><td>f &lt; dᵢ &lt; 2f</td><td>Invertida</td><td>Reducida</td><td>Real</td></tr><tr><td>dₒ = 2f (en C)</td><td>dᵢ = 2f</td><td>Invertida</td><td>Igual</td><td>Real</td></tr><tr><td>f &lt; dₒ &lt; 2f</td><td>dᵢ &gt; 2f</td><td>Invertida</td><td>Aumentada</td><td>Real</td></tr><tr><td>dₒ = f</td><td>dᵢ → ∞</td><td>—</td><td>—</td><td>Rayos paralelos</td></tr><tr><td>0 &lt; dₒ &lt; f</td><td>dᵢ &lt; 0</td><td>Derecha</td><td>Aumentada</td><td>Virtual</td></tr></tbody></table></div>
-          <div class="note"><b>Casos límite:</b> cuando el objeto se coloca en el foco, los rayos reflejados son paralelos y no se obtiene una imagen a distancia finita. En laboratorio real, las aberraciones y el tamaño de la fuente hacen que el “infinito” se observe como un patrón muy extendido.</div>
+          <figure class="editorial-feature">
+            <img src="imagenes/Espejo cóncavo y formación de imágenes-2.png" alt="Espejo cóncavo que forma imágenes reales y virtuales según la posición del objeto">
+            <figcaption>Según la posición del objeto, el espejo cóncavo puede formar imágenes reales o virtuales.</figcaption>
+          </figure>
+          <div class="table-wrap"><table><caption>Resumen de casos para espejo cóncavo</caption><thead><tr><th>Posición del objeto</th><th>Posición de imagen</th><th>Orientación</th><th>Tamaño</th><th>Naturaleza</th></tr></thead><tbody><tr><td>\(d_o&gt;2f\) (más allá de \(C\))</td><td>\(f&lt;d_i&lt;2f\)</td><td>Invertida</td><td>Reducida</td><td>Real</td></tr><tr><td>\(d_o=2f\) (en \(C\))</td><td>\(d_i=2f\)</td><td>Invertida</td><td>Igual</td><td>Real</td></tr><tr><td>\(f&lt;d_o&lt;2f\)</td><td>\(d_i&gt;2f\)</td><td>Invertida</td><td>Aumentada</td><td>Real</td></tr><tr><td>\(d_o=f\)</td><td>\(d_i\to\infty\)</td><td>—</td><td>—</td><td>Rayos paralelos</td></tr><tr><td>\(0&lt;d_o&lt;f\)</td><td>\(d_i&lt;0\)</td><td>Derecha</td><td>Aumentada</td><td>Virtual</td></tr></tbody></table></div>
+          <div class="note"><b>Casos límite:</b> cuando el objeto se coloca en el foco (\(d_o=f\)), los rayos reflejados son paralelos y no se obtiene una imagen a distancia finita. En laboratorio real, las aberraciones y el tamaño de la fuente hacen que el “infinito” se observe como un patrón muy extendido.</div>
         </section>
 
         <section class="page" id="pagina-12" data-title="Espejo convexo">
           <header class="page-heading"><span class="chapter-kicker">UNIDAD III · IMÁGENES VIRTUALES</span><h1>Espejo convexo</h1><p>El foco es virtual y se encuentra detrás del espejo; la imagen de un objeto real es derecha y reducida.</p></header>
           <figure class="editorial-feature">
-            <img src="imagenes/Espejo convexo y rayos luminosos-3.png" alt="Espejo convexo que refleja rayos luminosos divergentes">
-            <figcaption>Vista ilustrativa de la reflexión en un espejo convexo; el diagrama siguiente muestra la imagen virtual y sus prolongaciones.</figcaption>
+            <img src="imagenes/Espejo convexo y rayos luminosos-3.png" alt="Ilustración de un espejo convexo que refleja rayos luminosos y forma una imagen virtual">
+            <figcaption>Ilustración de un espejo convexo y la formación de una imagen virtual detrás del espejo.</figcaption>
           </figure>
-          <div class="image-panel compact"><img src="imagenes/espejo-convexo.svg" alt="Diagrama de rayos de un espejo convexo con imagen virtual y reducida"><p class="caption">Figura 8. Las prolongaciones detrás del espejo se cruzan en la imagen virtual.</p></div>
-          <div class="formula-card"><span class="formula-label">Convención cartesiana del cuaderno</span><span class="formula">f &lt; 0 &nbsp; y, para objeto real, dᵢ &lt; 0</span><p>El aumento m = −<span class="math-fraction" role="math" aria-label="d sub i sobre d sub o"><span>dᵢ</span><span>dₒ</span></span> es positivo y menor que uno; por tanto la imagen es derecha y reducida.</p></div>
+          <div class="formula-card"><span class="formula-label">Convención cartesiana del cuaderno</span><div class="formula-stack"><span>\[f&lt;0\]</span><span>\[d_i&lt;0\quad\text{para un objeto real}\]</span></div><p>El aumento \(m=-\frac{d_i}{d_o}\) es positivo y menor que uno; por tanto la imagen es derecha y reducida.</p></div>
           <div class="grid two"><article class="card"><h2>Interpretación de rayos</h2><p>Los rayos reflejados divergen delante del espejo. El ojo los prolonga hacia atrás, donde parecen originarse. Como no convergen allí físicamente, la imagen es virtual y no se proyecta en una pantalla.</p></article><article class="card"><h2>Campo visual amplio</h2><p>Los espejos convexos abarcan un campo de visión mayor que los planos de tamaño comparable. Se emplean en retrovisores y vigilancia, donde la reducción de la imagen permite observar más espacio.</p></article></div>
-          <div class="worked"><h2>Ejemplo resuelto · retrovisor</h2><p>Un objeto está a 12 cm de un espejo convexo con f = −8 cm.</p><ol><li><span class="math-fraction" role="math" aria-label="uno sobre d sub i"><span>1</span><span>dᵢ</span></span> = <span class="math-fraction" role="math" aria-label="uno sobre f"><span>1</span><span>f</span></span> − <span class="math-fraction" role="math" aria-label="uno sobre d sub o"><span>1</span><span>dₒ</span></span> = −<span class="math-fraction" role="math" aria-label="uno sobre ocho"><span>1</span><span>8</span></span> − <span class="math-fraction" role="math" aria-label="uno sobre doce"><span>1</span><span>12</span></span> = −<span class="math-fraction" role="math" aria-label="cinco sobre veinticuatro"><span>5</span><span>24</span></span> cm⁻¹.</li><li>dᵢ = −4,8 cm: imagen virtual detrás del espejo.</li><li>m = −(<span class="math-fraction" role="math" aria-label="menos cuatro coma ocho sobre doce"><span>−4,8</span><span>12</span></span>) = +0,40. Imagen derecha, con 40 % de la altura del objeto.</li></ol></div>
+          <div class="worked"><h2>Ejemplo resuelto · retrovisor</h2><p>Un objeto está a \(12\,\text{cm}\) de un espejo convexo con \(f=-8\,\text{cm}\).</p><ol><li>\(\frac{1}{d_i}=\frac{1}{f}-\frac{1}{d_o}=-\frac{1}{8}-\frac{1}{12}=-\frac{5}{24}\,\text{cm}^{-1}\).</li><li>\(d_i=-4{,}8\,\text{cm}\): imagen virtual detrás del espejo.</li><li>\(m=-\left(\frac{-4{,}8}{12}\right)=+0{,}40\). Imagen derecha, con \(40\,\%\) de la altura del objeto.</li></ol></div>
         </section>
 
         <section class="page" id="pagina-13" data-title="Simulador de espejos">
           <header class="page-heading"><span class="chapter-kicker">LABORATORIO VIRTUAL · ESPEJOS</span><h1>Construye la imagen paso a paso</h1><p>Explora cómo cambia la imagen al mover el objeto y al cambiar la curvatura del espejo.</p></header>
+          <aside class="external-lab-callout">
+            <div><span class="external-lab-kicker">LABORATORIO DE ESPEJOS</span><h2>Investiga la formación de imágenes</h2><p>Controla el tipo de espejo, mide distancias, registra resultados y compara las predicciones con el trazado de rayos.</p></div>
+            <a href="./laboratorio-espejos.html">Abrir laboratorio de espejos <span aria-hidden="true">↗</span></a>
+          </aside>
           <div class="mirror-lab">
             <div class="mirror-controls">
               <label>Tipo de espejo<select id="mirrorType"><option value="concave">Cóncavo</option><option value="convex">Convexo</option></select></label>
-              <label>Distancia focal |f| <output id="focalOut">12 cm</output><input id="focalRange" type="range" min="6" max="24" value="12"></label>
-              <label>Distancia del objeto dₒ <output id="objectOut">30 cm</output><input id="objectRange" type="range" min="8" max="60" value="30"></label>
-              <label>Altura hₒ <output id="heightOut">5 cm</output><input id="heightRange" type="range" min="2" max="10" value="5"></label>
+              <label>Distancia focal \(|f|\) <output id="focalOut">12 cm</output><input id="focalRange" type="range" min="6" max="24" value="12"></label>
+              <label>Distancia del objeto \(d_o\) <output id="objectOut">30 cm</output><input id="objectRange" type="range" min="8" max="60" value="30"></label>
+              <label>Altura \(h_o\) <output id="heightOut">5 cm</output><input id="heightRange" type="range" min="2" max="10" value="5"></label>
               <div class="mirror-results" id="mirrorResults" aria-live="polite"></div>
             </div>
             <div class="mirror-visual"><canvas id="mirrorCanvas" aria-label="Diagrama dinámico de rayos de un espejo esférico"></canvas><div class="legend"><span><i class="dot incident"></i> Rayo incidente</span><span><i class="dot reflected"></i> Rayo reflejado</span><span><i class="dot virtual"></i> Prolongación virtual</span></div></div>
           </div>
-          <div class="ray-principles"><h2>Rayos principales usados</h2><ol><li>Paralelo al eje → se refleja pasando por F; en espejo convexo se refleja como si viniera de F.</li><li>Dirigido a F → se refleja paralelo al eje (o apunta hacia F detrás del espejo).</li><li>Dirigido a C → incide normalmente y retorna sobre sí mismo.</li></ol></div>
+          <div class="ray-principles"><h2>Rayos principales</h2><p>El diagrama muestra:</p><ol><li>Paralelo al eje → se refleja pasando por \(F\); en espejo convexo se refleja como si viniera de \(F\).</li><li>Dirigido al vértice \(V\) → se refleja con ángulos simétricos respecto del eje, que allí es la normal.</li></ol><p>Como alternativa, un rayo dirigido hacia \(C\) incide normalmente y retorna sobre sí mismo.</p></div>
         </section>
 
         <section class="page" id="pagina-14" data-title="Trazado de rayos">
@@ -234,11 +266,11 @@
             <figcaption>En un banco óptico se alinean la fuente, el espejo y la pantalla antes de construir y comprobar el trazado de rayos.</figcaption>
           </figure>
           <div class="grid two">
-            <article class="card"><h2>Procedimiento recomendado</h2><ol><li>Dibuja el eje y el espejo, marcando V, F y C.</li><li>Coloca el objeto con su base sobre el eje.</li><li>Desde la punta, traza un rayo paralelo y otro hacia el foco o el centro.</li><li>Marca la intersección de rayos reflejados; si divergen, prolonga hacia atrás con línea discontinua.</li><li>Lee orientación, tamaño y naturaleza de la imagen.</li></ol></article>
-            <article class="card"><h2>Chequeo algebraico</h2><p>Calcula dᵢ con la ecuación del espejo y m con la razón de distancias. El signo de dᵢ indica real o virtual y el signo de m indica invertida o derecha, según la convención definida.</p><div class="formula-inline">dᵢ = <span class="math-fraction" role="math" aria-label="f por d sub o sobre d sub o menos f"><span>f dₒ</span><span>dₒ − f</span></span> &nbsp; · &nbsp; m = −<span class="math-fraction" role="math" aria-label="d sub i sobre d sub o"><span>dᵢ</span><span>dₒ</span></span></div></article>
+            <article class="card"><h2>Procedimiento recomendado</h2><ol><li>Dibuja el eje y el espejo, marcando V, F y C.</li><li>Coloca el objeto con su base sobre el eje.</li><li>Desde la punta, traza un rayo paralelo al eje y otro dirigido al vértice V; también puedes usar un rayo que pase por F o C.</li><li>Marca la intersección de rayos reflejados; si divergen, prolonga hacia atrás con línea discontinua.</li><li>Lee orientación, tamaño y naturaleza de la imagen.</li></ol></article>
+            <article class="card"><h2>Chequeo algebraico</h2><p>Calcula \(d_i\) con la ecuación del espejo y \(m\) con la razón de distancias. El signo de \(d_i\) indica real o virtual y el signo de \(m\) indica invertida o derecha, según la convención definida.</p><div class="formula-inline">\[d_i=\frac{f\,d_o}{d_o-f}\qquad m=-\frac{d_i}{d_o}\]</div></article>
           </div>
           <div class="callout blue"><strong>Si los rayos parecen no coincidir</strong><p>Revisa que todos los ángulos se dibujen respecto al eje o a la normal correcta, que el foco esté al lado apropiado del espejo y que las prolongaciones virtuales sean discontinuas.</p></div>
-          <div class="worked"><h2>Diagnóstico de un dibujo</h2><p>Para un objeto más allá de C en un espejo cóncavo, un dibujo que muestre imagen derecha y mayor que el objeto contiene un error. La ecuación predice f &lt; dᵢ &lt; 2f y m &lt; 0 con |m| &lt; 1.</p></div>
+          <div class="worked"><h2>Diagnóstico de un dibujo</h2><p>Para un objeto más allá de \(C\) en un espejo cóncavo, un dibujo que muestre imagen derecha y mayor que el objeto contiene un error. La ecuación predice \(f&lt;d_i&lt;2f\) y \(m&lt;0\) con \(\lvert m\rvert&lt;1\).</p></div>
         </section>
 
         <section class="page" id="pagina-15" data-title="Aplicaciones y límites">
@@ -249,26 +281,29 @@
           </div>
           <h2 class="section-title">Aberración esférica</h2>
           <p>En una esfera, rayos alejados del eje no convergen exactamente en el foco paraxial: la distancia focal efectiva depende de la zona de incidencia. El resultado es una imagen menos nítida. Se reduce limitando la abertura o usando superficies asféricas y diseños corregidos.</p>
-          <div class="image-panel compact"><img src="imagenes/aberracion.svg" alt="Comparación de rayos paraxiales y marginales en un espejo cóncavo con aberración esférica"><p class="caption">Figura 9. Los rayos marginales enfocan en una posición distinta que los rayos paraxiales.</p></div>
+          <figure class="editorial-feature">
+            <img src="imagenes/Banco óptico con espejo cóncavo y luz calida-5.png" alt="Banco óptico con espejo cóncavo utilizado para observar el enfoque real de los rayos">
+            <figcaption>En un montaje real, el tamaño de la abertura y las aberraciones afectan la nitidez del foco.</figcaption>
+          </figure>
           <div class="note"><b>Modelo y realidad:</b> la ecuación gaussiana no incluye difracción, aberraciones, pérdidas, rugosidad, tamaño del espejo ni desalineación. Es una primera aproximación de diseño y análisis.</div>
         </section>
 
         <section class="page" id="pagina-16" data-title="Ejercicios resueltos">
           <header class="page-heading"><span class="chapter-kicker">TALLER · PROCEDIMIENTO</span><h1>Ejercicios resueltos</h1><p>Expresa datos, selecciona el modelo, resuelve y verifica cualitativamente el resultado.</p></header>
-          <div class="worked"><h2>1 · Refracción aire → vidrio</h2><p>Datos: n₁ = 1,00; n₂ = 1,50; θ₁ = 30°.</p><ol><li>Snell: sin θ₂ = (<span class="math-fraction" role="math" aria-label="uno coma cero cero sobre uno coma cincuenta"><span>1,00</span><span>1,50</span></span>) sin 30° = <span class="math-fraction" role="math" aria-label="uno sobre tres"><span>1</span><span>3</span></span>.</li><li>θ₂ = arcsin(<span class="math-fraction" role="math" aria-label="uno sobre tres"><span>1</span><span>3</span></span>) ≈ <b>19,5°</b>.</li><li>El rayo se acerca a la normal porque entra a un medio con mayor índice.</li></ol></div>
-          <div class="worked"><h2>2 · Ángulo crítico vidrio-agua</h2><p>Datos: n₁ = 1,50; n₂ = 1,33; incidencia desde el vidrio.</p><ol><li>Se cumple n₁ &gt; n₂; existe ángulo crítico.</li><li>θc = arcsin(<span class="math-fraction" role="math" aria-label="uno coma treinta y tres sobre uno coma cincuenta"><span>1,33</span><span>1,50</span></span>) ≈ <b>62,5°</b>.</li><li>A θ₁ = 65° hay reflexión interna total ideal.</li></ol></div>
-          <div class="worked"><h2>3 · Espejo cóncavo y aumento</h2><p>Datos: f = +15 cm; dₒ = 20 cm; hₒ = 3 cm.</p><ol><li>dᵢ = <span class="math-fraction" role="math" aria-label="f por d sub o sobre d sub o menos f"><span>f dₒ</span><span>dₒ − f</span></span> = <span class="math-fraction" role="math" aria-label="trescientos sobre cinco"><span>300</span><span>5</span></span> = +60 cm.</li><li>m = −<span class="math-fraction" role="math" aria-label="sesenta sobre veinte"><span>60</span><span>20</span></span> = −3.</li><li>hᵢ = m hₒ = −9 cm: imagen real, invertida y tres veces mayor.</li></ol></div>
-          <div class="worked"><h2>4 · Espejo convexo</h2><p>Datos: f = −12 cm; dₒ = 36 cm.</p><ol><li>dᵢ = <span class="math-fraction" role="math" aria-label="menos doce por treinta y seis sobre treinta y seis menos menos doce"><span>(−12)(36)</span><span>36 − (−12)</span></span> = −9 cm.</li><li>m = −(<span class="math-fraction" role="math" aria-label="menos nueve sobre treinta y seis"><span>−9</span><span>36</span></span>) = +0,25.</li><li>Imagen virtual, derecha y reducida a un cuarto del tamaño.</li></ol></div>
+          <div class="worked"><h2>1 · Refracción aire → vidrio</h2><p>Datos: \(n_1=1{,}00\); \(n_2=1{,}50\); \(\theta_1=30^\circ\).</p><ol><li>Snell: \(\sin\theta_2=\left(\frac{1{,}00}{1{,}50}\right)\sin30^\circ=\frac{1}{3}\).</li><li>\(\theta_2=\arcsin\left(\frac{1}{3}\right)\approx\)<b>\(19{,}5^\circ\)</b>.</li><li>El rayo se acerca a la normal porque entra a un medio con mayor índice.</li></ol></div>
+          <div class="worked"><h2>2 · Ángulo crítico vidrio-agua</h2><p>Datos: \(n_1=1{,}50\); \(n_2=1{,}33\); incidencia desde el vidrio.</p><ol><li>Se cumple \(n_1&gt;n_2\); existe ángulo crítico.</li><li>\(\theta_c=\arcsin\left(\frac{1{,}33}{1{,}50}\right)\approx\)<b>\(62{,}5^\circ\)</b>.</li><li>A \(\theta_1=65^\circ\) hay reflexión interna total ideal.</li></ol></div>
+          <div class="worked"><h2>3 · Espejo cóncavo y aumento</h2><p>Datos: \(f=+15\,\text{cm}\); \(d_o=20\,\text{cm}\); \(h_o=3\,\text{cm}\).</p><ol><li>\(d_i=\frac{f\,d_o}{d_o-f}=\frac{300}{5}=+60\,\text{cm}\).</li><li>\(m=-\frac{60}{20}=-3\).</li><li>\(h_i=m h_o=-9\,\text{cm}\): imagen real, invertida y tres veces mayor.</li></ol></div>
+          <div class="worked"><h2>4 · Espejo convexo</h2><p>Datos: \(f=-12\,\text{cm}\); \(d_o=36\,\text{cm}\).</p><ol><li>\(d_i=\frac{(-12)(36)}{36-(-12)}=-9\,\text{cm}\).</li><li>\(m=-\left(\frac{-9}{36}\right)=+0{,}25\).</li><li>Imagen virtual, derecha y reducida a un cuarto del tamaño.</li></ol></div>
         </section>
 
         <section class="page" id="pagina-17" data-title="Práctica y autoevaluación">
           <header class="page-heading"><span class="chapter-kicker">TALLER · COMPRUEBA LO APRENDIDO</span><h1>Práctica y autoevaluación</h1><p>Resuelve primero sin mirar las respuestas; después valida tu razonamiento.</p></header>
           <div class="exercise-list">
-            <article><b>A.</b><p>Un rayo pasa del aire al vidrio (n = 1,52) con θ₁ = 52°. Calcula θ₂ e indica hacia dónde se desvía.</p><details><summary>Ver solución</summary><p>sin θ₂ = <span class="math-fraction" role="math" aria-label="seno de cincuenta y dos grados sobre uno coma cincuenta y dos"><span>sin 52°</span><span>1,52</span></span> ≈ 0,518. θ₂ ≈ 31,2°. Se desvía hacia la normal.</p></details></article>
-            <article><b>B.</b><p>La luz pasa de agua (1,33) hacia aire (1,00). Halla θc. ¿Qué ocurre para 50°?</p><details><summary>Ver solución</summary><p>θc = arcsin(<span class="math-fraction" role="math" aria-label="uno sobre uno coma treinta y tres"><span>1</span><span>1,33</span></span>) ≈ 48,8°. Como 50° &gt; θc, ocurre reflexión interna total.</p></details></article>
-            <article><b>C.</b><p>Espejo cóncavo f = 18 cm; objeto a 54 cm. Determina dᵢ y aumento.</p><details><summary>Ver solución</summary><p>dᵢ = <span class="math-fraction" role="math" aria-label="dieciocho por cincuenta y cuatro sobre cincuenta y cuatro menos dieciocho"><span>18×54</span><span>54−18</span></span> = 27 cm. m = −<span class="math-fraction" role="math" aria-label="veintisiete sobre cincuenta y cuatro"><span>27</span><span>54</span></span> = −0,50; imagen real, invertida y reducida.</p></details></article>
-            <article><b>D.</b><p>Espejo convexo f = −10 cm; objeto a 15 cm. Determina dᵢ y clasifica la imagen.</p><details><summary>Ver solución</summary><p>dᵢ = <span class="math-fraction" role="math" aria-label="menos diez por quince sobre quince menos menos diez"><span>(−10×15)</span><span>15−(−10)</span></span> = −6 cm. m = +0,40; virtual, derecha y reducida.</p></details></article>
-            <article><b>E.</b><p>Un espejo cóncavo tiene R = 44 cm. Un objeto está en C. Describe su imagen y explica el resultado usando f = <span class="math-fraction" role="math" aria-label="R sobre dos"><span>R</span><span>2</span></span>.</p><details><summary>Ver solución</summary><p>f = 22 cm. Si dₒ = 2f = 44 cm, entonces dᵢ = 44 cm y m = −1: imagen real, invertida e igual en tamaño.</p></details></article>
+            <article><b>A.</b><p>Un rayo pasa del aire al vidrio (\(n=1{,}52\)) con \(\theta_1=52^\circ\). Calcula \(\theta_2\) e indica hacia dónde se desvía.</p><details><summary>Ver solución</summary><p>\(\sin\theta_2=\frac{\sin52^\circ}{1{,}52}\approx0{,}518\). \(\theta_2\approx31{,}2^\circ\). Se desvía hacia la normal.</p></details></article>
+            <article><b>B.</b><p>La luz pasa de agua (\(1{,}33\)) hacia aire (\(1{,}00\)). Halla \(\theta_c\). ¿Qué ocurre para \(50^\circ\)?</p><details><summary>Ver solución</summary><p>\(\theta_c=\arcsin\left(\frac{1}{1{,}33}\right)\approx48{,}8^\circ\). Como \(50^\circ&gt;\theta_c\), ocurre reflexión interna total.</p></details></article>
+            <article><b>C.</b><p>Espejo cóncavo \(f=18\,\text{cm}\); objeto a \(54\,\text{cm}\). Determina \(d_i\) y aumento.</p><details><summary>Ver solución</summary><p>\(d_i=\frac{18\times54}{54-18}=27\,\text{cm}\). \(m=-\frac{27}{54}=-0{,}50\); imagen real, invertida y reducida.</p></details></article>
+            <article><b>D.</b><p>Espejo convexo \(f=-10\,\text{cm}\); objeto a \(15\,\text{cm}\). Determina \(d_i\) y clasifica la imagen.</p><details><summary>Ver solución</summary><p>\(d_i=\frac{(-10)(15)}{15-(-10)}=-6\,\text{cm}\). \(m=+0{,}40\); virtual, derecha y reducida.</p></details></article>
+            <article><b>E.</b><p>Un espejo cóncavo tiene \(R=44\,\text{cm}\). Un objeto está en \(C\). Describe su imagen y explica el resultado usando \(f=\frac{R}{2}\).</p><details><summary>Ver solución</summary><p>\(f=22\,\text{cm}\). Si \(d_o=2f=44\,\text{cm}\), entonces \(d_i=44\,\text{cm}\) y \(m=-1\): imagen real, invertida e igual en tamaño.</p></details></article>
           </div>
           <div class="quiz" id="quiz">
             <h2>Quiz rápido</h2>
@@ -283,10 +318,46 @@
         <section class="page" id="pagina-18" data-title="Glosario y referencias">
           <header class="page-heading"><span class="chapter-kicker">CIERRE · CONSULTA</span><h1>Glosario y formulario</h1><p>Conceptos y relaciones esenciales para revisar antes de una evaluación.</p></header>
           <div class="table-wrap"><table><caption>Glosario esencial</caption><thead><tr><th>Término</th><th>Definición breve</th></tr></thead><tbody><tr><td>Rayo</td><td>Dirección local de propagación de la luz en el modelo geométrico.</td></tr><tr><td>Normal</td><td>Recta perpendicular a la interfaz en el punto de incidencia.</td></tr><tr><td>Índice n</td><td>Razón entre c y la rapidez de fase de la luz en el medio.</td></tr><tr><td>Imagen real</td><td>Formada por convergencia física de rayos; puede proyectarse.</td></tr><tr><td>Imagen virtual</td><td>Formada por prolongaciones aparentes; no se proyecta directamente.</td></tr><tr><td>Paraxial</td><td>Rayo cercano al eje óptico y con ángulo pequeño.</td></tr><tr><td>Aumento</td><td>Razón entre altura de imagen y altura de objeto.</td></tr><tr><td>Ángulo crítico</td><td>Incidencia límite cuyo rayo refractado viaja paralelo a la interfaz.</td></tr></tbody></table></div>
-          <div class="formula-card"><span class="formula-label">Formulario de consulta</span><div class="formula-stack"><span>n = <span class="math-fraction" role="math" aria-label="c sobre v"><span>c</span><span>v</span></span></span><span>n₁ sin θ₁ = n₂ sin θ₂</span><span>sin θc = <span class="math-fraction" role="math" aria-label="n dos sobre n uno"><span>n₂</span><span>n₁</span></span>, si n₁ &gt; n₂</span><span><span class="math-fraction" role="math" aria-label="uno sobre f"><span>1</span><span>f</span></span> = <span class="math-fraction" role="math" aria-label="uno sobre d sub o"><span>1</span><span>dₒ</span></span> + <span class="math-fraction" role="math" aria-label="uno sobre d sub i"><span>1</span><span>dᵢ</span></span></span><span>f = <span class="math-fraction" role="math" aria-label="R sobre dos"><span>R</span><span>2</span></span></span><span>m = <span class="math-fraction" role="math" aria-label="h sub i sobre h sub o"><span>hᵢ</span><span>hₒ</span></span> = −<span class="math-fraction" role="math" aria-label="d sub i sobre d sub o"><span>dᵢ</span><span>dₒ</span></span></span></div></div>
+          <div class="formula-card"><span class="formula-label">Formulario de consulta</span><div class="formula-stack"><span>\[n=\frac{c}{v}\]</span><span>\[n_1\sin\theta_1=n_2\sin\theta_2\]</span><span>\[\sin\theta_c=\frac{n_2}{n_1},\qquad n_1&gt;n_2\]</span><span>\[\frac{1}{f}=\frac{1}{d_o}+\frac{1}{d_i}\]</span><span>\[f=\frac{R}{2}\]</span><span>\[m=\frac{h_i}{h_o}=-\frac{d_i}{d_o}\]</span></div></div>
           <h2 class="section-title">Referencias recomendadas</h2>
           <ul class="references"><li>OpenStax. <i>Física universitaria, volumen 3</i>. Capítulos de óptica geométrica.</li><li>Halliday, D., Resnick, R. y Walker, J. <i>Fundamentos de Física</i>. Óptica geométrica.</li><li>Serway, R. A. y Jewett, J. W. <i>Física para ciencias e ingeniería</i>. Óptica.</li><li>Hecht, E. <i>Óptica</i>. Pearson. Referencia ampliada sobre rayos, interfaces y formación de imágenes.</li></ul>
           <div class="closing-note">La óptica geométrica es una herramienta poderosa cuando se conocen sus supuestos. Dibuja el sistema, declara la convención y contrasta siempre el cálculo con el comportamiento físico esperado.</div>
+        </section>
+
+        <section class="page" id="pagina-19" data-title="Línea de tiempo de la óptica">
+          <header class="page-heading"><span class="chapter-kicker">HISTORIA · IDEAS Y EXPERIMENTOS</span><h1>Línea de tiempo de la óptica</h1><p>Una selección de hitos que transformaron la comprensión de la luz, desde la óptica geométrica hasta la ondulatoria y cuántica.</p></header>
+          <div class="timeline-scroll" tabindex="0" aria-label="Línea de tiempo histórica desplazable">
+            <ol class="timeline-track">
+              <li><time>c. 1021</time><h2>Ibn al-Haytham</h2><p>En el <i>Libro de óptica</i> estudia la visión, la reflexión y la refracción mediante razonamiento geométrico y observación experimental.</p></li>
+              <li><time>1678–1690</time><h2>Christiaan Huygens</h2><p>Formula el principio de ondas secundarias y desarrolla una explicación ondulatoria de la propagación de la luz.</p></li>
+              <li><time>1704</time><h2>Isaac Newton</h2><p>Publica <i>Opticks</i>, con experimentos sobre dispersión, colores y reflexión; defendió un modelo corpuscular.</p></li>
+              <li><time>1801</time><h2>Thomas Young</h2><p>Presenta el experimento de doble rendija: las franjas de interferencia aportan evidencia del carácter ondulatorio.</p></li>
+              <li><time>1818</time><h2>Augustin-Jean Fresnel</h2><p>Desarrolla la teoría matemática de la difracción y explica patrones que el modelo de rayos no puede describir.</p></li>
+              <li><time>1864</time><h2>James Clerk Maxwell</h2><p>Unifica electricidad y magnetismo; sus ecuaciones predicen ondas electromagnéticas que viajan a la rapidez de la luz.</p></li>
+              <li><time>1887</time><h2>Heinrich Hertz</h2><p>Genera y detecta ondas electromagnéticas, confirmando experimentalmente una predicción de Maxwell.</p></li>
+              <li><time>1900–1905</time><h2>Planck y Einstein</h2><p>La cuantización de la energía y la explicación del efecto fotoeléctrico abren la descripción cuántica de la luz.</p></li>
+              <li><time>1960</time><h2>Primer láser funcional</h2><p>Theodore Maiman construye un láser de rubí; la luz coherente impulsa nuevas aplicaciones científicas y tecnológicas.</p></li>
+            </ol>
+          </div>
+          <div class="note"><b>Lectura histórica:</b> los modelos ondulatorio y corpuscular no son simplemente etapas que se sustituyen. La descripción apropiada depende del fenómeno y la óptica moderna integra aspectos clásicos y cuánticos.</div>
+        </section>
+
+        <section class="page" id="pagina-20" data-title="Óptica ondulatoria">
+          <header class="page-heading"><span class="chapter-kicker">UNIDAD IV · FENÓMENOS DE ONDA</span><h1>Óptica ondulatoria</h1><p>Interferencia, difracción y polarización aparecen cuando importa la fase y la naturaleza transversal de la luz.</p></header>
+          <div class="grid two">
+            <article class="card"><h2>Principio de Huygens-Fresnel</h2><p>Cada punto de un frente de onda puede tratarse como fuente de ondas secundarias. La superposición de sus amplitudes determina el frente posterior y permite entender la propagación y la difracción.</p></article>
+            <article class="card"><h2>Interferencia</h2><p>Al superponerse ondas coherentes, la diferencia de fase produce máximos y mínimos de intensidad. Para dos rendijas, los máximos ocurren cuando la diferencia de camino es un múltiplo entero de la longitud de onda.</p></article>
+          </div>
+          <div class="formula-card prominent"><span class="formula-label">Doble rendija · máximos y separación entre franjas</span><div class="formula-stack"><span>\[d\sin\theta=m\lambda,\qquad m\in\mathbb{Z}\]</span><span>\[\Delta y\approx\frac{\lambda L}{d}\quad\text{(ángulos pequeños)}\]</span></div><p>\(d\) es la separación entre rendijas, \(L\) la distancia a la pantalla y \(\lambda\) la longitud de onda. La simulación del laboratorio muestra cómo cambian las franjas.</p></div>
+          <div class="grid two">
+            <article class="card"><h2>Difracción</h2><p>Una abertura o un obstáculo redistribuye la onda y ensancha el patrón cuando sus dimensiones son comparables con \(\lambda\). Para una rendija de ancho \(a\), los mínimos satisfacen:</p><span class="formula-inline">\[a\sin\theta=m\lambda,\qquad m=\pm1,\pm2,\ldots\]</span></article>
+            <article class="card"><h2>Polarización</h2><p>La polarización describe la orientación de la oscilación del campo eléctrico. Para luz linealmente polarizada que atraviesa un analizador ideal, la ley de Malus relaciona las intensidades:</p><span class="formula-inline">\[I=I_0\cos^2\phi\]</span></article>
+          </div>
+          <div class="callout blue"><strong>Cuándo usar cada modelo</strong><p>La óptica geométrica es una buena aproximación si las aberturas y los objetos son mucho mayores que la longitud de onda. Para franjas, bordes y aperturas pequeñas hay que considerar amplitud y fase mediante óptica ondulatoria.</p></div>
+          <aside class="external-lab-callout">
+            <div><span class="external-lab-kicker">EXPERIMENTO INTERACTIVO</span><h2>Observa la interferencia de doble rendija</h2><p>Varía la longitud de onda, la separación entre rendijas y la distancia a la pantalla.</p></div>
+            <a href="./laboratorio-espejos.html#ondas">Abrir módulo de óptica ondulatoria <span aria-hidden="true">↗</span></a>
+          </aside>
         </section>
     </div>
   </main>

@@ -1,13 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 440" role="img" aria-labelledby="t d">
-  <title id="t">Cinco casos de formación de imágenes con espejo cóncavo</title><desc id="d">Trazados cualitativos para objeto más allá de C, en C, entre C y F, en F y entre F y V.</desc>
-  <defs><marker id="ray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#e3a32f"/></marker></defs>
-  <rect width="980" height="440" rx="16" fill="#f8fbff"/>
-  <g font-family="sans-serif" text-anchor="middle" fill="#2c4b68">
-    <g transform="translate(0 0)"><text x="98" y="27" font-size="15" font-weight="700">Objeto más allá de C</text><path d="M18 210h160M160 65Q130 210 160 355" fill="none" stroke="#255d8a" stroke-width="4"/><path d="M38 210v-52m0-60 90 60m-90-60 67 0m-67 0 67 0m-67 0v60" fill="none" stroke="#e3a32f" stroke-width="3" marker-end="url(#ray)"/><path d="M92 210v26" stroke="#168d78" stroke-width="4"/><text x="78" y="390" font-size="12">Real · invertida · reducida</text></g>
-    <g transform="translate(196 0)"><text x="98" y="27" font-size="15" font-weight="700">Objeto en C</text><path d="M18 210h160M160 65Q130 210 160 355" fill="none" stroke="#255d8a" stroke-width="4"/><path d="M65 210v-62m0-60 80 60m-80-60 80 0m-80-60v60" fill="none" stroke="#e3a32f" stroke-width="3" marker-end="url(#ray)"/><path d="M65 210v62" stroke="#168d78" stroke-width="4"/><text x="98" y="390" font-size="12">Real · invertida · igual</text></g>
-    <g transform="translate(392 0)"><text x="98" y="27" font-size="15" font-weight="700">Entre C y F</text><path d="M18 210h160M160 65Q130 210 160 355" fill="none" stroke="#255d8a" stroke-width="4"/><path d="M88 210v-58m0-62 59 62m-59-62 59 0m-59-62v62" fill="none" stroke="#e3a32f" stroke-width="3" marker-end="url(#ray)"/><path d="M43 210v104" stroke="#168d78" stroke-width="4"/><text x="98" y="390" font-size="12">Real · invertida · aumentada</text></g>
-    <g transform="translate(588 0)"><text x="98" y="27" font-size="15" font-weight="700">Objeto en F</text><path d="M18 210h160M160 65Q130 210 160 355" fill="none" stroke="#255d8a" stroke-width="4"/><path d="M130 210v-45m0-55 27 55m-27-55 27 0m-27-55v55" fill="none" stroke="#e3a32f" stroke-width="3" marker-end="url(#ray)"/><path d="M130 155h44M130 155h-50" stroke="#168d78" stroke-width="3"/><text x="98" y="390" font-size="12">Imagen en el infinito</text></g>
-    <g transform="translate(784 0)"><text x="98" y="27" font-size="15" font-weight="700">Entre F y V</text><path d="M18 210h160M160 65Q130 210 160 355" fill="none" stroke="#255d8a" stroke-width="4"/><path d="M140 210v-50m0-50 13 50m-13-50 13 0m-13-50v50" fill="none" stroke="#e3a32f" stroke-width="3" marker-end="url(#ray)"/><path d="M140 160v-98" stroke="#168d78" stroke-width="4" stroke-dasharray="7 5"/><text x="98" y="390" font-size="12">Virtual · derecha · mayor</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 430" role="img" aria-labelledby="title description">
+  <title id="title">Casos de formación de imágenes con espejo cóncavo</title>
+  <desc id="description">Cinco diagramas paraxiales muestran la imagen para objetos más allá de C, en C, entre C y F, en F y entre F y V. Los rayos terminan en la superficie del espejo; la imagen virtual y sus prolongaciones son discontinuas.</desc>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#eef5f8"/></linearGradient>
+    <linearGradient id="mirror" x2="1"><stop stop-color="#173f68"/><stop offset=".55" stop-color="#3983a0"/><stop offset="1" stop-color="#d7eff2"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#7090a4" stroke-opacity=".06"/></pattern>
+    <marker id="goldArrow" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" refX="6.2" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#d99a25"/></marker>
+    <marker id="coralArrow" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" refX="6.2" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#d45a50"/></marker>
+    <marker id="greenArrow" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" refX="6.2" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#168b68"/></marker>
+    <marker id="violetArrow" markerUnits="userSpaceOnUse" markerWidth="7" markerHeight="7" refX="6.2" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#9468b3"/></marker>
+    <g id="mirrorProfile">
+      <path d="M183.25 110Q256.75 215 183.25 320" fill="none" stroke="url(#mirror)" stroke-width="9" stroke-linecap="round"/>
+      <path d="M183.25 110Q256.75 215 183.25 320" fill="none" stroke="#eefaff" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="axisMarks" font-family="sans-serif" font-size="9" text-anchor="middle">
+      <path d="M70 211v8M145 211v8M220 211v8" stroke="#8296a8" stroke-width="1.2"/>
+      <circle cx="70" cy="215" r="3" fill="#768b91"/><circle cx="145" cy="215" r="3" fill="#168b68"/><circle cx="220" cy="215" r="3" fill="#1677a8"/>
+      <text x="70" y="235" fill="#536d85">C</text><text x="145" y="235" fill="#168b68">F</text><text x="220" y="235" fill="#31516f">V</text>
+    </g>
+    <g id="rayLegend" font-family="sans-serif" font-size="9">
+      <path d="M0 0h18" stroke="#d99a25" stroke-width="2.5" marker-end="url(#goldArrow)"/>
+      <text x="24" y="3" fill="#536d85">incidente</text>
+      <path d="M83 0h18" stroke="#d45a50" stroke-width="2.5" marker-end="url(#coralArrow)"/>
+      <text x="107" y="3" fill="#536d85">reflejado</text>
+    </g>
+  </defs>
+  <rect x="8" y="8" width="1244" height="414" rx="14" fill="url(#paper)" stroke="#dce6ed"/>
+  <rect x="8" y="8" width="1244" height="414" rx="14" fill="url(#grid)"/>
+  <g font-family="sans-serif" text-anchor="middle">
+    <g transform="translate(12)">
+      <rect x="0" y="40" width="238" height="360" rx="9" fill="#fff" fill-opacity=".78" stroke="#dbe6ed"/>
+      <text x="119" y="27" fill="#2c4b68" font-size="12" font-weight="700">Objeto más allá de C</text>
+      <path d="M16 215h216" stroke="#71889d" stroke-width="1.5"/>
+      <use href="#mirrorProfile"/>
+      <use href="#axisMarks"/>
+      <path d="M40 215v-30" stroke="#174f83" stroke-width="2.5"/><path d="m40 181-4 7h8z" fill="#174f83"/>
+      <path d="M40 185H217" fill="none" stroke="#d99a25" stroke-width="2.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M217 185 91 236" fill="none" stroke="#d45a50" stroke-width="2.5" stroke-linecap="round" marker-end="url(#coralArrow)"/>
+      <path d="M40 185 220 215" fill="none" stroke="#d99a25" stroke-width="2.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M220 215 91 236" fill="none" stroke="#168b68" stroke-width="2.5" stroke-linecap="round" marker-end="url(#greenArrow)"/>
+      <path d="M91 215v21" stroke="#168b68" stroke-width="2.5"/>
+      <path d="M16 367h206" stroke="#edf1f4"/>
+      <text x="119" y="385" fill="#36536e" font-size="10">Real · invertida · reducida</text>
+    </g>
+    <g transform="translate(260)">
+      <rect x="0" y="40" width="238" height="360" rx="9" fill="#fff" fill-opacity=".78" stroke="#dbe6ed"/>
+      <text x="119" y="27" fill="#2c4b68" font-size="12" font-weight="700">Objeto en C</text>
+      <path d="M16 215h216" stroke="#71889d" stroke-width="1.5"/>
+      <use href="#mirrorProfile"/><use href="#axisMarks"/>
+      <path d="M70 215v-30" stroke="#174f83" stroke-width="2.5"/><path d="m70 181-4 7h8z" fill="#174f83"/>
+      <path d="M70 185H217" fill="none" stroke="#d99a25" stroke-width="2.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M217 185 70 245" fill="none" stroke="#d45a50" stroke-width="2.5" stroke-linecap="round" marker-end="url(#coralArrow)"/>
+      <path d="M70 185 220 215" fill="none" stroke="#d99a25" stroke-width="2.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M220 215 70 245" fill="none" stroke="#168b68" stroke-width="2.5" stroke-linecap="round" marker-end="url(#greenArrow)"/>
+      <path d="M70 215v30" stroke="#168b68" stroke-width="2.5"/>
+      <path d="M16 367h206" stroke="#edf1f4"/>
+      <text x="119" y="385" fill="#36536e" font-size="10">Real · invertida · mismo tamaño</text>
+    </g>
+    <g transform="translate(508)">
+      <rect x="0" y="40" width="238" height="360" rx="9" fill="#fff" fill-opacity=".78" stroke="#dbe6ed"/>
+      <text x="119" y="27" fill="#2c4b68" font-size="12" font-weight="700">Objeto entre C y F</text>
+      <path d="M16 215h216" stroke="#71889d" stroke-width="1.5"/>
+      <use href="#mirrorProfile"/><use href="#axisMarks"/>
+      <path d="M95 215v-30" stroke="#174f83" stroke-width="2.5"/><path d="m95 181-4 7h8z" fill="#174f83"/>
+      <path d="M95 185H217" fill="none" stroke="#d99a25" stroke-width="2.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M217 185 32 260" fill="none" stroke="#d45a50" stroke-width="2.5" stroke-linecap="round" marker-end="url(#coralArrow)"/>
+      <path d="M95 185 220 215" fill="none" stroke="#d99a25" stroke-width="2.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M220 215 32 260" fill="none" stroke="#168b68" stroke-width="2.5" stroke-linecap="round" marker-end="url(#greenArrow)"/>
+      <path d="M32 215v45" stroke="#168b68" stroke-width="2.5"/>
+      <path d="M16 367h206" stroke="#edf1f4"/>
+      <text x="119" y="385" fill="#36536e" font-size="10">Real · invertida · aumentada</text>
+    </g>
+    <g transform="translate(756)">
+      <rect x="0" y="40" width="238" height="360" rx="9" fill="#fff" fill-opacity=".78" stroke="#dbe6ed"/>
+      <text x="119" y="27" fill="#2c4b68" font-size="12" font-weight="700">Objeto en F</text>
+      <path d="M16 215h216" stroke="#71889d" stroke-width="1.5"/>
+      <use href="#mirrorProfile"/><use href="#axisMarks"/>
+      <path d="M145 215v-30" stroke="#174f83" stroke-width="2.5"/><path d="m145 181-4 7h8z" fill="#174f83"/>
+      <path d="M145 185H217" fill="none" stroke="#d99a25" stroke-width="2.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M217 185 18 268" fill="none" stroke="#d45a50" stroke-width="2.5" stroke-linecap="round" marker-end="url(#coralArrow)"/>
+      <path d="M145 185 220 215" fill="none" stroke="#d99a25" stroke-width="2.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M220 215 18 299" fill="none" stroke="#168b68" stroke-width="2.5" stroke-linecap="round" marker-end="url(#greenArrow)"/>
+      <path d="M217 185 18 267" fill="none" stroke="#d45a50" stroke-width="2.5" stroke-linecap="round" marker-end="url(#coralArrow)"/>
+      <path d="M16 367h206" stroke="#edf1f4"/>
+      <text x="119" y="385" fill="#36536e" font-size="10">Rayos reflejados paralelos</text>
+    </g>
+    <g transform="translate(1004)">
+      <rect x="0" y="40" width="238" height="360" rx="9" fill="#fff" fill-opacity=".78" stroke="#dbe6ed"/>
+      <text x="119" y="27" fill="#2c4b68" font-size="12" font-weight="700">Objeto entre F y V</text>
+      <path d="M16 215h216" stroke="#71889d" stroke-width="1.5"/>
+      <use href="#mirrorProfile" transform="translate(-24)"/><use href="#axisMarks" transform="translate(-24)"/>
+      <path d="M176 215v-30" stroke="#174f83" stroke-width="2.5"/><path d="m176 181-4 7h8z" fill="#174f83"/>
+      <path d="M176 185H193" fill="none" stroke="#d99a25" stroke-width="2.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M193 185 36 243" fill="none" stroke="#d45a50" stroke-width="2.5" stroke-linecap="round" marker-end="url(#coralArrow)"/>
+      <path d="M176 185 196 215" fill="none" stroke="#d99a25" stroke-width="2.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M196 215 125 323" fill="none" stroke="#168b68" stroke-width="2.5" stroke-linecap="round" marker-end="url(#greenArrow)"/>
+      <path d="M193 185 223 174M196 215 223 174" fill="none" stroke="#9468b3" stroke-width="1.8" stroke-dasharray="5 5"/>
+      <path d="M223 215v-41" stroke="#9468b3" stroke-width="2.5" stroke-dasharray="4 4"/>
+      <path d="m223 169-4 7h8z" fill="#9468b3"/>
+      <path d="M16 367h206" stroke="#edf1f4"/>
+      <text x="119" y="385" fill="#36536e" font-size="10">Virtual · derecha · aumentada</text>
+    </g>
   </g>
-  <text x="490" y="425" text-anchor="middle" fill="#778b9d" font-family="sans-serif" font-size="11">Diagramas cualitativos; la posición y altura se representan a escala esquemática.</text>
+  <g transform="translate(492 411)" font-family="sans-serif" font-size="9" text-anchor="middle">
+    <path d="M-132 0h30" stroke="#d99a25" stroke-width="2.2" marker-end="url(#goldArrow)"/><text x="-61" y="3" fill="#536d85">rayo incidente</text>
+    <path d="M13 0h30" stroke="#d45a50" stroke-width="2.2" marker-end="url(#coralArrow)"/><text x="91" y="3" fill="#536d85">rayo reflejado</text>
+    <path d="M171 0h30" stroke="#9468b3" stroke-width="2" stroke-dasharray="4 4"/><text x="236" y="3" fill="#536d85">imagen virtual</text>
+  </g>
 </svg>

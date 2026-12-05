@@ -1,9 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" role="img" aria-labelledby="t d">
-  <title id="t">Dispersión de luz blanca</title><desc id="d">Un haz blanco entra en un prisma y sale separado en colores.</desc>
-  <defs><linearGradient id="white" x2="1"><stop stop-color="#e5edf5"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
-  <rect width="800" height="260" rx="18" fill="#f8fbff"/>
-  <path d="M75 132h240" stroke="url(#white)" stroke-width="24" stroke-linecap="round"/><path d="M75 132h240" stroke="#d8e6f4" stroke-width="2" stroke-dasharray="8 8"/>
-  <path d="M320 45 460 132 320 219Z" fill="#cfeeff" fill-opacity=".72" stroke="#4789b8" stroke-width="4"/>
-  <path d="M447 124 735 54" stroke="#c74343" stroke-width="6"/><path d="M447 127 735 79" stroke="#ed8a30" stroke-width="6"/><path d="M447 130 735 103" stroke="#e6c63b" stroke-width="6"/><path d="M447 134 735 132" stroke="#39a86c" stroke-width="6"/><path d="M447 137 735 160" stroke="#3298cb" stroke-width="6"/><path d="M447 140 735 185" stroke="#4b67bd" stroke-width="6"/><path d="M447 143 735 211" stroke="#8752ad" stroke-width="6"/>
-  <text x="102" y="101" fill="#375770" font-family="sans-serif" font-size="16">Luz blanca</text><text x="330" y="244" fill="#375770" font-family="sans-serif" font-size="15">Prisma</text><text x="691" y="40" fill="#9c3434" font-family="sans-serif" font-size="14">rojo</text><text x="684" y="234" fill="#6e4592" font-family="sans-serif" font-size="14">violeta</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title description">
+  <title id="title">Dispersión de la luz blanca en un prisma</title>
+  <desc id="description">La luz blanca se refracta al entrar en un prisma y se separa en colores al salir. El violeta se desvía más que el rojo hacia la base del prisma.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#edf4f7"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#e6f7ff" stop-opacity=".94"/><stop offset=".55" stop-color="#bfe7f3" stop-opacity=".72"/><stop offset="1" stop-color="#e4f4ff" stop-opacity=".92"/></linearGradient>
+    <linearGradient id="whiteBeam"><stop stop-color="#dce8f4"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#e8f1fb"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#7090a4" stroke-opacity=".065"/></pattern>
+    <filter id="glow" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="3"/></filter>
+    <marker id="whiteArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#758da2"/></marker>
+    <marker id="redArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#c74343"/></marker>
+    <marker id="orangeArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#ed8a30"/></marker>
+    <marker id="yellowArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#c8a91f"/></marker>
+    <marker id="greenArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#39a86c"/></marker>
+    <marker id="blueArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#3298cb"/></marker>
+    <marker id="indigoArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#4b67bd"/></marker>
+    <marker id="violetArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#8752ad"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="280" rx="14" fill="url(#background)" stroke="#dce6ed"/>
+  <rect x="10" y="10" width="780" height="280" rx="14" fill="url(#grid)"/>
+  <rect x="26" y="25" width="168" height="26" rx="5" fill="#edf6f1" stroke="#dcece4"/>
+  <text x="40" y="43" fill="#315b4d" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1">DISPERSIÓN CROMÁTICA</text>
+  <path d="M48 139h182" stroke="#fff" stroke-opacity=".8" stroke-width="24" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M48 139h182" stroke="url(#whiteBeam)" stroke-width="13" stroke-linecap="round" marker-end="url(#whiteArrow)"/>
+  <path d="M48 139h182" stroke="#b5c9da" stroke-width="1.5" stroke-dasharray="7 7"/>
+  <path d="M292 50 462 224H170Z" fill="url(#glass)" stroke="#4b86a6" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M230 139 413 174" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+  <path d="M230 139 413 174" fill="none" stroke="#a9c7d9" stroke-width="2" stroke-dasharray="5 6"/>
+  <circle cx="230" cy="139" r="4" fill="#fff" stroke="#4382a0" stroke-width="2"/>
+  <circle cx="413" cy="174" r="4" fill="#fff" stroke="#4382a0" stroke-width="2"/>
+  <g fill="none" stroke-width="3.2" stroke-linecap="round">
+    <path d="M413 174 724 188" stroke="#c74343" marker-end="url(#redArrow)"/>
+    <path d="M413 174 724 201" stroke="#ed8a30" marker-end="url(#orangeArrow)"/>
+    <path d="M413 174 724 214" stroke="#c8a91f" marker-end="url(#yellowArrow)"/>
+    <path d="M413 174 724 227" stroke="#39a86c" marker-end="url(#greenArrow)"/>
+    <path d="M413 174 724 240" stroke="#3298cb" marker-end="url(#blueArrow)"/>
+    <path d="M413 174 724 253" stroke="#4b67bd" marker-end="url(#indigoArrow)"/>
+    <path d="M413 174 724 266" stroke="#8752ad" marker-end="url(#violetArrow)"/>
+  </g>
+  <g font-family="sans-serif">
+    <text x="75" y="105" fill="#31516f" font-size="12" font-weight="700">Luz blanca</text>
+    <text x="270" y="245" fill="#31516f" font-size="12" font-weight="700">Prisma</text>
+    <text x="485" y="61" fill="#536d85" font-size="11">La desviación aumenta</text>
+    <text x="600" y="84" fill="#536d85" font-size="10">menor</text>
+    <path d="M638 81v39" stroke="#8296a8" stroke-width="1.5" marker-end="url(#whiteArrow)"/>
+    <text x="600" y="143" fill="#536d85" font-size="10">mayor</text>
+    <text x="483" y="157" fill="#536d85" font-size="10">hacia la base</text>
+    <text x="731" y="192" fill="#9c3434" font-size="10">rojo</text>
+    <text x="731" y="270" fill="#6e4592" font-size="10">violeta</text>
+    <text x="180" y="265" fill="#71869a" font-size="10">entrada</text>
+    <text x="419" y="155" fill="#71869a" font-size="10">salida</text>
+  </g>
 </svg>

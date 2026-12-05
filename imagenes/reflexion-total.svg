@@ -1,8 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 270" role="img" aria-labelledby="t d">
-  <title id="t">Reflexión interna total</title><desc id="d">El ángulo crítico produce un rayo rasante y un ángulo de incidencia mayor produce reflexión total.</desc>
-  <rect width="800" height="270" rx="18" fill="#eaf6ff"/><path d="M24 96h752" stroke="#7189a2" stroke-width="3"/><path d="M400 24v226" stroke="#899dad" stroke-width="2" stroke-dasharray="7 7"/>
-  <text x="48" y="58" fill="#31516f" font-family="sans-serif" font-size="16">n₁ mayor</text><text x="48" y="236" fill="#31516f" font-family="sans-serif" font-size="16">n₂ menor</text>
-  <path d="M230 225 400 96" stroke="#e2a02a" stroke-width="5"/><path d="M400 96 586 96" stroke="#198d78" stroke-width="5"/><path d="M400 96 570 222" stroke="#d45a50" stroke-width="5"/>
-  <path d="M400 96 580 30" stroke="#cf5a51" stroke-width="4" stroke-dasharray="8 6"/>
-  <text x="323" y="132" fill="#9a6715" font-family="sans-serif" font-size="15" font-weight="700">θc</text><text x="493" y="83" fill="#147764" font-family="sans-serif" font-size="14">rasante</text><text x="567" y="211" fill="#a8423b" font-family="sans-serif" font-size="14">θ₁ &gt; θc</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" role="img" aria-labelledby="title description">
+  <title id="title">Ángulo crítico y reflexión interna total</title>
+  <desc id="description">En el ángulo crítico el rayo refractado se propaga sobre la interfaz. Para un ángulo de incidencia mayor no hay rayo transmitido y la luz se refleja dentro del medio de mayor índice.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#edf4f7"/></linearGradient>
+    <linearGradient id="dense" x2="0" y2="1"><stop stop-color="#e4f2f8"/><stop offset="1" stop-color="#d0e7ef"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#7090a4" stroke-opacity=".065"/></pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <marker id="goldArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#d99a25"/></marker>
+    <marker id="coralArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#d45a50"/></marker>
+    <marker id="greenArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#168b68"/></marker>
+  </defs>
+  <rect x="10" y="10" width="800" height="310" rx="14" fill="url(#background)" stroke="#dce6ed"/>
+  <rect x="10" y="10" width="800" height="310" rx="14" fill="url(#grid)"/>
+  <path d="M24 48h772v94H24z" fill="#f5f9fc" opacity=".92"/>
+  <path d="M24 142h772v160H24z" fill="url(#dense)" opacity=".9"/>
+  <path d="M24 142h772" stroke="#71889d" stroke-width="2.5"/>
+  <path d="M410 48v254" stroke="#dce6ed" stroke-width="2"/>
+  <g font-family="sans-serif">
+    <text x="40" y="37" fill="#31516f" font-size="12" font-weight="700" letter-spacing="1">n₁ → n₂ · n₁ &gt; n₂</text>
+    <rect x="52" y="62" width="316" height="220" rx="8" fill="#fff" fill-opacity=".54" stroke="#d8e5eb"/>
+    <rect x="452" y="62" width="316" height="220" rx="8" fill="#fff" fill-opacity=".54" stroke="#d8e5eb"/>
+    <text x="76" y="84" fill="#31516f" font-size="11" font-weight="700">01 · ÁNGULO CRÍTICO</text>
+    <text x="76" y="106" fill="#536d85" font-size="9">n₂ · medio menos denso</text>
+    <text x="76" y="292" fill="#315b4d" font-size="9">n₁ · medio más denso</text>
+    <path d="M244 142v84" stroke="#8296a8" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <path d="M174 244 244 142" stroke="#e2a02a" stroke-opacity=".2" stroke-width="10" filter="url(#glow)"/>
+    <path d="M174 244 244 142" fill="none" stroke="#d99a25" stroke-width="3.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+    <path d="M244 142h108" stroke="#168b68" stroke-opacity=".2" stroke-width="10" filter="url(#glow)"/>
+    <path d="M244 142h108" fill="none" stroke="#168b68" stroke-width="3.5" stroke-linecap="round" marker-end="url(#greenArrow)"/>
+    <path d="M244 190A48 48 0 0 1 217 181" fill="none" stroke="#8498a8" stroke-width="2"/>
+    <circle cx="244" cy="142" r="5" fill="#fff" stroke="#1677a8" stroke-width="2"/>
+    <text x="194" y="198" fill="#986e22" font-size="12" font-weight="700">θ₁ = θc</text>
+    <text x="287" y="130" fill="#147764" font-size="12" font-weight="700">θ₂ = 90°</text>
+    <text x="102" y="259" fill="#536d85" font-size="10">El rayo transmitido es rasante</text>
+
+    <text x="476" y="84" fill="#31516f" font-size="11" font-weight="700">02 · REFLEXIÓN TOTAL</text>
+    <text x="476" y="106" fill="#536d85" font-size="9">n₂ · medio menos denso</text>
+    <text x="476" y="292" fill="#315b4d" font-size="9">n₁ · medio más denso</text>
+    <path d="M644 142v84" stroke="#8296a8" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <path d="M574 244 644 142" stroke="#e2a02a" stroke-opacity=".2" stroke-width="10" filter="url(#glow)"/>
+    <path d="M574 244 644 142" fill="none" stroke="#d99a25" stroke-width="3.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+    <path d="M644 142 714 244" stroke="#d45a50" stroke-opacity=".2" stroke-width="10" filter="url(#glow)"/>
+    <path d="M644 142 714 244" fill="none" stroke="#d45a50" stroke-width="3.5" stroke-linecap="round" marker-end="url(#coralArrow)"/>
+    <path d="M644 190A48 48 0 0 1 617 181" fill="none" stroke="#8498a8" stroke-width="2"/>
+    <circle cx="644" cy="142" r="5" fill="#fff" stroke="#1677a8" stroke-width="2"/>
+    <text x="588" y="198" fill="#a8423b" font-size="12" font-weight="700">θ₁ &gt; θc</text>
+    <text x="522" y="259" fill="#536d85" font-size="10">No existe rayo transmitido propagante</text>
+  </g>
 </svg>

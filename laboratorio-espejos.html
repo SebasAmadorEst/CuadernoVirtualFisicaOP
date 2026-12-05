@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f2">
+  <meta name="description" content="Laboratorio virtual de espejos planos, cóncavos, convexos y parabólicos, con simulación de interferencia de doble rendija.">
+  <title>Laboratorio de espejos | Física III · Óptica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/laboratorio-espejos.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+<body>
+  <header class="mirror-nav">
+    <a class="mirror-brand" href="./index.html#pagina-13" aria-label="Volver al cuaderno de Óptica">
+      <span class="brand-mark">Ó</span>
+      <span>Física III <small>ÓPTICA · LABORATORIO</small></span>
+    </a>
+    <div class="nav-meta"><span class="live-dot" aria-hidden="true"></span><span id="liveStatus">SIMULACIÓN LISTA</span></div>
+    <nav class="nav-actions" aria-label="Acciones del laboratorio">
+      <a class="nav-btn" href="./index.html#pagina-13">← Volver al cuaderno</a>
+      <button class="nav-btn" id="exportCsv" type="button">Exportar datos CSV</button>
+      <button class="nav-btn primary" id="btnFullscreen" type="button">Pantalla completa</button>
+    </nav>
+  </header>
+
+  <main class="mirror-layout">
+    <section class="mirror-hero">
+      <img src="imagenes/Banco óptico con espejo cóncavo y luz calida-5.png" alt="" aria-hidden="true">
+      <div class="hero-shade"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">LABORATORIO VIRTUAL 02 <span>/</span> ÓPTICA GEOMÉTRICA</p>
+        <h1>Espejos y ondas:<br><em>predice el patrón.</em></h1>
+        <p>Compara espejos planos, cóncavos, convexos y parabólicos; después observa cómo la luz produce franjas de interferencia.</p>
+        <div class="hero-tags"><span>CUATRO TIPOS DE ESPEJO</span><span>TRAZADO DE RAYOS</span><span>ÓPTICA ONDULATORIA</span></div>
+      </div>
+    </section>
+
+    <section class="mirror-heading">
+      <div>
+        <p class="eyebrow">01 <span>/</span> ESPEJOS PLANOS Y CURVOS</p>
+        <h2>Configura y observa</h2>
+        <p class="intro">Cambia los parámetros para actualizar el diagrama y las magnitudes calculadas. Las expresiones se presentan en notación LaTeX.</p>
+      </div>
+      <div class="status-readout"><span>TIPO DE ESPEJO</span><strong id="mirrorReadout">Cóncavo</strong></div>
+    </section>
+
+    <div class="mirror-workspace">
+      <section class="visual-column">
+        <section class="instrument-panel">
+          <div class="panel-heading">
+            <div><span class="section-index">A</span><h2>Trazado de rayos paraxiales</h2></div>
+            <button id="resetSimulation" class="icon-action" type="button" aria-label="Restablecer valores">↺</button>
+          </div>
+          <canvas id="rayCanvas" aria-label="Diagrama interactivo de un espejo esférico, el objeto, la imagen y los rayos principales"></canvas>
+          <div class="ray-legend">
+            <span><i class="legend-ray incident"></i>Incidente</span>
+            <span><i class="legend-ray reflected"></i>Reflejado</span>
+            <span><i class="legend-ray virtual"></i>Prolongación virtual</span>
+          </div>
+          <div class="result-grid" aria-live="polite">
+            <div><span>Distancia de imagen \(d_i\)</span><strong id="imageDistance">—</strong></div>
+            <div><span>Aumento \(m\)</span><strong id="magnification">—</strong></div>
+            <div><span>Altura de imagen \(h_i\)</span><strong id="imageHeight">—</strong></div>
+            <div><span>Naturaleza y orientación</span><strong id="imageNature">—</strong></div>
+          </div>
+        </section>
+
+        <section class="instrument-panel prediction-chart-panel" aria-labelledby="predictionChartTitle">
+          <div class="panel-heading">
+            <div><span class="section-index">B</span><h2 id="predictionChartTitle">Gráfica de predicciones</h2></div>
+          </div>
+          <p class="chart-description">Haz clic en la curva para elegir \(d_o\) (usa ←/→ si navegas con teclado). Los puntos azules muestran predicciones guardadas para esta misma curva; otros registros permanecen en la tabla.</p>
+          <canvas id="predictionCanvas" tabindex="0" aria-label="Gráfica interactiva de distancia de imagen frente a distancia del objeto. Haz clic en la curva para elegir una distancia del objeto y después registra la configuración."></canvas>
+          <div class="chart-legend"><span><i class="chart-curve"></i>Modelo del espejo</span><span><i class="chart-current"></i>Configuración actual</span><span><i class="chart-recorded"></i>Registros de esta curva</span><span>Las distancias negativas corresponden a imágenes virtuales.</span></div>
+        </section>
+
+        <section class="instrument-panel data-panel">
+          <div class="panel-heading data-heading">
+            <div><span class="section-index">C</span><h2>Registro de predicciones</h2><p>Guarda configuraciones para comparar los resultados calculados.</p></div>
+            <div class="data-actions">
+              <button id="recordMeasurement" class="action-btn primary-action" type="button">＋ Registrar configuración</button>
+              <button id="clearMeasurements" class="action-btn subtle-action" type="button">Limpiar</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Espejo</th><th>\(f\) (cm)</th><th>\(d_o\) (cm)</th><th>\(d_i\) (cm)</th><th>\(m\)</th><th>\(h_i\) (cm)</th><th>Imagen</th></tr></thead>
+              <tbody id="measurementRows"><tr class="empty-row"><td colspan="8">Ajusta los controles y registra una configuración para iniciar la comparación.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="procedure-grid" aria-label="Guía de trabajo y análisis">
+          <article class="procedure-card">
+            <span class="section-index">PROTOCOLO</span>
+            <h2>Explora sistemáticamente</h2>
+            <ol>
+              <li>Compara un espejo plano, cóncavo, convexo o parabólico.</li>
+              <li>En los espejos curvos, coloca el objeto en varias posiciones respecto al foco \(F\).</li>
+              <li>Registra cada configuración y contrasta el cálculo con el trazado.</li>
+              <li>Repite con cada tipo y explica la naturaleza y orientación de la imagen.</li>
+            </ol>
+          </article>
+          <article class="procedure-card">
+            <span class="section-index">PREGUNTAS DE ANÁLISIS</span>
+            <h2>Interpreta la imagen</h2>
+            <details><summary>¿Qué pasa cuando el objeto está en el foco?</summary><p>Si \(d_o=f\), el denominador de \(d_i=\frac{f d_o}{d_o-f}\) es cero: los rayos reflejados son paralelos y la imagen se encuentra en el infinito del modelo.</p></details>
+            <details><summary>¿Cómo identifico una imagen virtual?</summary><p>Con esta convención, \(d_i<0\) indica que la imagen aparece detrás del espejo. Se ve derecha y no se forma por convergencia real de los rayos.</p></details>
+            <details><summary>¿Qué significa el signo de \(m\)?</summary><p>Si \(m<0\), la imagen es invertida; si \(m>0\), es derecha. El valor \(|m|\) compara el tamaño de la imagen con el del objeto.</p></details>
+          </article>
+        </section>
+      </section>
+
+      <aside class="control-panel" aria-label="Parámetros del espejo y del objeto">
+        <div class="control-head">
+          <div><p class="eyebrow">BANCO ÓPTICO</p><h2>Parámetros</h2></div>
+          <span class="tune-mark" aria-hidden="true">⌁</span>
+        </div>
+        <div class="preset-list" aria-label="Configuraciones de ejemplo">
+          <button type="button" data-preset="plane">Plano · objeto real</button>
+          <button type="button" data-preset="concave-outside">Cóncavo · más allá de \(C\)</button>
+          <button type="button" data-preset="concave-between">Cóncavo · entre \(F\) y \(C\)</button>
+          <button type="button" data-preset="concave-focus">Cóncavo · en \(F\)</button>
+          <button type="button" data-preset="convex">Convexo · objeto real</button>
+          <button type="button" data-preset="parabolic">Parabólico · objeto real</button>
+        </div>
+        <div class="parameter-list">
+          <label class="parameter" for="mirrorType">
+            <span class="parameter-label">Tipo de espejo</span>
+            <select id="mirrorType"><option value="plane">Plano</option><option value="concave">Cóncavo esférico</option><option value="convex">Convexo esférico</option><option value="parabolic">Parabólico cóncavo</option></select>
+          </label>
+          <label class="parameter" for="focalRange">
+            <span class="parameter-label">Distancia focal \(|f|\) <output id="focalOutput">12 cm</output></span>
+            <input id="focalRange" type="range" min="6" max="24" step="1" value="12">
+          </label>
+          <label class="parameter" for="objectRange">
+            <span class="parameter-label">Distancia del objeto \(d_o\) <output id="objectOutput">36 cm</output></span>
+            <input id="objectRange" type="range" min="6" max="72" step="1" value="36">
+          </label>
+          <label class="parameter" for="heightRange">
+            <span class="parameter-label">Altura del objeto \(h_o\) <output id="heightOutput">5 cm</output></span>
+            <input id="heightRange" type="range" min="1" max="10" step="0.5" value="5">
+          </label>
+        </div>
+        <div class="parameter-hint">Convención cartesiana: \(f>0\) para espejos cóncavos; \(f<0\) para convexos; \(d_i>0\) indica imagen real y \(d_i<0\), virtual. El espejo plano es el caso \(d_i=-d_o\), \(m=+1\).</div>
+        <div class="equation-panel">
+          <span>RELACIONES DEL MODELO</span>
+          <div>\[\frac{1}{f}=\frac{1}{d_o}+\frac{1}{d_i}\]</div>
+          <div>\[m=\frac{h_i}{h_o}=-\frac{d_i}{d_o}\]</div>
+          <div>\[d_i=-d_o,\qquad m=+1\quad\text{(espejo plano)}\]</div>
+          <small>La ecuación del espejo curvo usa la aproximación paraxial.</small>
+        </div>
+      </aside>
+    </div>
+
+    <section class="wave-section" id="ondas" aria-labelledby="waveTitle">
+      <div class="panel-heading">
+        <div><span class="section-index">02</span><h2 id="waveTitle">Óptica ondulatoria · doble rendija</h2></div>
+        <span class="wave-tag">INTERFERENCIA</span>
+      </div>
+      <div class="wave-grid">
+        <div class="wave-controls">
+          <p>Modifica los parámetros para observar el patrón de intensidad en una pantalla lejana.</p>
+          <label class="parameter" for="waveWavelength"><span class="parameter-label">Longitud de onda \(\lambda\) <output id="waveWavelengthOut">550 nm</output></span><input id="waveWavelength" type="range" min="380" max="700" step="10" value="550"></label>
+          <label class="parameter" for="waveSeparation"><span class="parameter-label">Separación \(d\) <output id="waveSeparationOut">0,25 mm</output></span><input id="waveSeparation" type="range" min="0.1" max="0.8" step="0.05" value="0.25"></label>
+          <label class="parameter" for="waveDistance"><span class="parameter-label">Distancia a la pantalla \(L\) <output id="waveDistanceOut">2,0 m</output></span><input id="waveDistance" type="range" min="0.5" max="3" step="0.1" value="2"></label>
+          <div class="wave-readout"><span>Separación entre franjas \(\Delta y\)</span><strong id="fringeSpacing">4,40 mm</strong></div>
+        </div>
+        <div class="wave-visual">
+          <canvas id="waveCanvas" aria-label="Patrón de interferencia e intensidad normalizada de doble rendija"></canvas>
+          <div class="wave-legend"><span><i></i>Máximos de interferencia</span><span>La intensidad está normalizada entre 0 y 1.</span></div>
+        </div>
+      </div>
+      <div class="wave-equations">
+        <div><span>Separación de máximos (ángulos pequeños)</span>\[\Delta y\approx\frac{\lambda L}{d}\]</div>
+        <div><span>Perfil de intensidad ideal</span>\[I(y)=I_{\max}\cos^2\left(\frac{\pi y}{\Delta y}\right)\]</div>
+      </div>
+      <p class="wave-note">Modelo ideal de doble rendija coherente; no incluye el envolvente de difracción de cada rendija ni pérdidas del sistema.</p>
+    </section>
+
+    <section class="theory-grid">
+      <article class="theory-card">
+        <p class="eyebrow">FORMULARIO</p>
+        <h2>Convención y relaciones</h2>
+        <div class="equation-list">
+          <p>\[f=\frac{R}{2}\quad\text{(espejo esférico)}\]</p>
+          <p>\[\frac{1}{f}=\frac{1}{d_o}+\frac{1}{d_i}\]</p>
+          <p>\[d_i=\frac{f\,d_o}{d_o-f}\]</p>
+          <p>\[m=\frac{h_i}{h_o}=-\frac{d_i}{d_o}\]</p>
+        </div>
+        <p>\(f=R/2\) corresponde a espejos esféricos paraxiales. El espejo plano cumple \(d_i=-d_o\) y \(m=+1\). El signo de \(m\) indica la orientación.</p>
+      </article>
+      <article class="theory-card">
+        <p class="eyebrow">RAYOS PRINCIPALES</p>
+        <h2>Construcción gráfica</h2>
+        <ol>
+          <li>Un rayo paralelo al eje se refleja pasando por el foco \(F\) (o parece provenir de \(F\) en un espejo convexo).</li>
+          <li>Un rayo dirigido al vértice \(V\) se refleja de forma simétrica respecto del eje principal, que allí coincide con la normal.</li>
+          <li>En un espejo esférico paraxial, los rayos cercanos al eje permiten aproximar la imagen con la ecuación del espejo; la parábola ideal enfoca rayos paralelos en \(F\).</li>
+        </ol>
+        <p>Como alternativa, un rayo dirigido hacia \(C\) incide normalmente y retorna sobre sí mismo. Los espejos curvos se representan en aproximación paraxial; el espejo parabólico concentra rayos paralelos en su foco ideal. No se modelan pérdidas ni defectos de fabricación.</p>
+      </article>
+    </section>
+    <footer class="lab-footer"><span>FÍSICA III <i>/</i> ÓPTICA</span><span>Modelos ideales de reflexión e interferencia.</span></footer>
+  </main>
+  <script src="js/laboratorio-espejos.js" defer></script>
+</body>
+</html>

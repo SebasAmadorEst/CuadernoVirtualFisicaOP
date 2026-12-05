@@ -1,11 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" role="img" aria-labelledby="t d">
-  <title id="t">Rayos y medios ópticos</title><desc id="d">Un rayo se refleja en un espejo y otro se refracta al entrar en un medio de mayor índice.</desc>
-  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#e2a02a"/></marker><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#168d78"/></marker><linearGradient id="glass" x2="0" y2="1"><stop stop-color="#eaf7ff"/><stop offset="1" stop-color="#d8f1ed"/></linearGradient></defs>
-  <rect x="12" y="12" width="896" height="276" rx="18" fill="#f8fbff"/>
-  <path d="M475 25v240" stroke="#7189a2" stroke-width="8" stroke-linecap="round"/><text x="498" y="48" fill="#34526d" font-family="sans-serif" font-size="16">Espejo</text>
-  <path d="M325 160 475 65" fill="none" stroke="#e2a02a" stroke-width="5" marker-end="url(#a)"/><path d="M475 65 625 160" fill="none" stroke="#d45a50" stroke-width="5"/>
-  <path d="M755 42v211" stroke="#7892aa" stroke-width="2" stroke-dasharray="7 7"/><path d="M630 42h260v211H630z" fill="url(#glass)" opacity=".8"/>
-  <path d="M630 42v211" stroke="#8397aa" stroke-width="3"/><path d="M755 45 630 145" fill="none" stroke="#e2a02a" stroke-width="5" marker-end="url(#a)"/><path d="M630 145 685 253" fill="none" stroke="#168d78" stroke-width="5" marker-end="url(#b)"/>
-  <path d="M574 145h155" stroke="#778da1" stroke-width="2" stroke-dasharray="6 6"/><path d="M630 145 730 145" stroke="#526a82" stroke-width="2"/>
-  <text x="92" y="237" fill="#36536e" font-family="sans-serif" font-size="17">Reflexión</text><text x="694" y="77" fill="#36536e" font-family="sans-serif" font-size="17">n₂ &gt; n₁</text><text x="684" y="231" fill="#36536e" font-family="sans-serif" font-size="17">Refracción</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" role="img" aria-labelledby="title description">
+  <title id="title">Reflexión y refracción de la luz</title>
+  <desc id="description">La reflexión conserva el ángulo respecto a la normal. Al entrar en un medio de mayor índice, el rayo refractado se acerca a la normal.</desc>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#eef5f8"/></linearGradient>
+    <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#e7f6ff"/><stop offset="1" stop-color="#d8eee8"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#7090a4" stroke-opacity=".07"/></pattern>
+    <filter id="beamGlow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <marker id="goldArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#d99a25"/></marker>
+    <marker id="coralArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#d45a50"/></marker>
+    <marker id="greenArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#168b68"/></marker>
+  </defs>
+  <rect x="10" y="10" width="900" height="300" rx="14" fill="url(#paper)" stroke="#dce6ed"/>
+  <rect x="10" y="10" width="900" height="300" rx="14" fill="url(#grid)"/>
+  <g font-family="sans-serif">
+    <g>
+      <rect x="25" y="25" width="423" height="270" rx="10" fill="#fff" fill-opacity=".72" stroke="#dce6ed"/>
+      <text x="45" y="52" fill="#31516f" font-size="12" font-weight="700" letter-spacing="1">01 · REFLEXIÓN ESPECULAR</text>
+      <path d="M270 89v183" stroke="#173f68" stroke-width="10" stroke-linecap="round"/>
+      <path d="M270 89v183" stroke="#c7eaf1" stroke-width="3" stroke-linecap="round"/>
+      <path d="M174 180h192" stroke="#8095a8" stroke-width="1.5" stroke-dasharray="5 6"/>
+      <path d="M106 78 270 180" stroke="#e2a02a" stroke-opacity=".22" stroke-width="10" filter="url(#beamGlow)"/>
+      <path d="M106 78 270 180" fill="none" stroke="#d99a25" stroke-width="3" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M270 180 434 78" stroke="#d45a50" stroke-opacity=".2" stroke-width="10" filter="url(#beamGlow)"/>
+      <path d="M270 180 434 78" fill="none" stroke="#d45a50" stroke-width="3" stroke-linecap="round" marker-end="url(#coralArrow)"/>
+      <path d="M230 180A40 40 0 0 1 238 156M310 180A40 40 0 0 0 302 156" fill="none" stroke="#758b9b" stroke-width="2"/>
+      <circle cx="270" cy="180" r="5" fill="#fff" stroke="#1677a8" stroke-width="2"/>
+      <text x="226" y="151" fill="#986e22" font-size="13" font-weight="700">θᵢ</text>
+      <text x="299" y="151" fill="#a8423b" font-size="13" font-weight="700">θᵣ</text>
+      <text x="276" y="83" fill="#536d85" font-size="11">superficie</text>
+      <text x="278" y="225" fill="#536d85" font-size="11">normal</text>
+      <rect x="45" y="246" width="129" height="27" rx="5" fill="#f3f8f5" stroke="#dcece4"/>
+      <text x="58" y="264" fill="#315b4d" font-size="12" font-weight="700">θᵢ = θᵣ</text>
+    </g>
+    <g>
+      <rect x="462" y="25" width="433" height="270" rx="10" fill="#fff" fill-opacity=".72" stroke="#dce6ed"/>
+      <text x="482" y="52" fill="#31516f" font-size="12" font-weight="700" letter-spacing="1">02 · REFRACCIÓN · n₂ &gt; n₁</text>
+      <path d="M478 179h401" stroke="#71889d" stroke-width="2"/>
+      <path d="M478 181h401v99H478z" fill="url(#glass)" opacity=".8"/>
+      <path d="M690 77v205" stroke="#8296a8" stroke-width="1.5" stroke-dasharray="5 6"/>
+      <path d="M570 82 690 180" stroke="#e2a02a" stroke-opacity=".2" stroke-width="10" filter="url(#beamGlow)"/>
+      <path d="M570 82 690 180" fill="none" stroke="#d99a25" stroke-width="3" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+      <path d="M690 180 810 82" fill="none" stroke="#d45a50" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5" marker-end="url(#coralArrow)"/>
+      <path d="M690 180 744 278" stroke="#168b68" stroke-opacity=".2" stroke-width="10" filter="url(#beamGlow)"/>
+      <path d="M690 180 744 278" fill="none" stroke="#168b68" stroke-width="3" stroke-linecap="round" marker-end="url(#greenArrow)"/>
+      <path d="M690 133A47 47 0 0 0 654 150M690 227A47 47 0 0 0 714 220" fill="none" stroke="#758b9b" stroke-width="2"/>
+      <circle cx="690" cy="180" r="5" fill="#fff" stroke="#1677a8" stroke-width="2"/>
+      <text x="646" y="137" fill="#986e22" font-size="13" font-weight="700">θ₁</text>
+      <text x="714" y="237" fill="#147764" font-size="13" font-weight="700">θ₂</text>
+      <text x="502" y="113" fill="#31516f" font-size="12">n₁ · aire</text>
+      <text x="502" y="263" fill="#31516f" font-size="12">n₂ · vidrio</text>
+      <rect x="750" y="246" width="115" height="27" rx="5" fill="#f3f8f5" stroke="#dcece4"/>
+      <text x="763" y="264" fill="#315b4d" font-size="12" font-weight="700">θ₂ &lt; θ₁</text>
+    </g>
+  </g>
 </svg>

@@ -174,9 +174,18 @@ button { cursor: pointer; }
 .numbered-list, .check-list { padding-left: 23px; color: #43586f; font-size: 14px; line-height: 1.75; }
 .numbered-list li, .check-list li { margin: 7px 0; padding-left: 4px; }
 .check-list { list-style: "✓  "; }
+.contents-index { margin: 18px 0; padding: 14px; border: 1px solid #d6e3ef; border-radius: 9px; background: rgba(248, 251, 255, .92); }
+.contents-index h2 { margin: 0 0 10px; color: #174a79; font: 800 16px Manrope, sans-serif; }
+.contents-index-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 5px; }
+.contents-index-list button { min-width: 0; padding: 7px 9px; border: 1px solid #e0e9f1; border-radius: 5px; color: #355570; background: #fff; font: 600 11px/1.35 Manrope, sans-serif; text-align: left; }
+.contents-index-list button:hover, .contents-index-list button:focus-visible { border-color: #77a9d1; color: #0a528f; background: #eef7ff; }
+.contents-lab-link { display: inline-block; margin-top: 10px; color: #075b9c; font: 700 11px Manrope, sans-serif; }
 .formula-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+  min-width: 0;
+  max-width: 100%;
   margin: 17px 0;
   padding: 19px 22px;
   border: 1px solid #c9e2f6;
@@ -185,23 +194,20 @@ button { cursor: pointer; }
 }
 .formula-card.prominent { border-color: #9dcdf2; box-shadow: 0 7px 22px rgba(28,114,186,.08); }
 .formula-label { color: #3076ac; font: 800 10px Manrope, sans-serif; letter-spacing: .13em; text-transform: uppercase; }
-.formula { color: #0a3f77; font: 800 clamp(20px, 3vw, 28px) Manrope, "Cambria Math", serif; letter-spacing: .02em; }
-.formula-card p { margin: 0; color: #566a7e; font-size: 13px; line-height: 1.6; }
-.formula-stack { display: grid; gap: 8px; color: #0a3f77; font: 750 16px Manrope, "Cambria Math", serif; }
-.formula-inline { margin-top: 11px; color: #125694; font: 750 16px Manrope, "Cambria Math", serif; }
-.math-fraction {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: stretch;
-  margin: 0 .06em;
-  font-size: .9em;
-  line-height: 1.05;
-  text-align: center;
-  vertical-align: middle;
-  white-space: nowrap;
-}
-.math-fraction > :first-child { padding: 0 .15em .06em; }
-.math-fraction > :last-child { padding: .06em .15em 0; border-top: 1px solid currentColor; }
+.formula { display: block; min-width: 0; max-width: 100%; overflow-x: auto; color: #0a3f77; font: 700 clamp(17px, 2.2vw, 22px) Manrope, "Cambria Math", serif; letter-spacing: .02em; }
+.formula-card p { min-width: 0; margin: 0; color: #566a7e; font-size: 13px; line-height: 1.6; }
+.formula-stack { display: grid; min-width: 0; max-width: 100%; gap: 8px; color: #0a3f77; font: 700 15px Manrope, "Cambria Math", serif; }
+.formula-stack > span { display: block; min-width: 0; max-width: 100%; overflow-x: auto; }
+.formula-inline { display: block; max-width: 100%; margin-top: 11px; overflow-x: auto; color: #125694; font: 700 15px Manrope, "Cambria Math", serif; }
+.formula mjx-container[display="true"], .formula-stack mjx-container[display="true"], .formula-inline mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; font-size: 82% !important; }
+.timeline-scroll { max-width: 100%; margin: 22px 0; padding: 8px 4px 16px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: #9eb4c9 transparent; scrollbar-width: thin; }
+.timeline-track { position: relative; display: flex; width: max-content; min-width: 100%; gap: 14px; margin: 0; padding: 28px 4px 0; list-style: none; }
+.timeline-track::before { position: absolute; top: 13px; right: 12px; left: 12px; height: 3px; border-radius: 3px; background: #8db4d4; content: ""; }
+.timeline-track li { position: relative; width: min(230px, 68vw); min-height: 185px; padding: 15px 14px; border: 1px solid #d9e5ef; border-radius: 8px; background: rgba(255,255,255,.92); }
+.timeline-track li::before { position: absolute; top: -21px; left: 15px; width: 13px; height: 13px; border: 3px solid #fff; border-radius: 50%; background: #2788d0; box-shadow: 0 0 0 2px #8db4d4; content: ""; }
+.timeline-track time { color: #1874b6; font: 800 11px Manrope, sans-serif; }
+.timeline-track h2 { margin: 7px 0; color: #173d62; font: 800 14px Manrope, sans-serif; }
+.timeline-track p { margin: 0; color: #53677d; font-size: 12px; line-height: 1.55; }
 .callout, .note, .worked, .ray-principles, .closing-note {
   margin: 17px 0;
   padding: 16px 19px;
@@ -228,6 +234,8 @@ button { cursor: pointer; }
 .image-panel { margin: 18px 0; padding: 10px; border: 1px solid #e0e9f1; border-radius: 11px; background: rgba(255,255,255,.88); }
 .image-panel img { display: block; width: 100%; max-height: 315px; object-fit: contain; }
 .image-panel.compact img { max-height: 230px; }
+.case-diagram-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: #9ab2c3 #edf3f7; }
+.case-diagram-scroll img { min-width: 900px; }
 .caption { margin: 8px 6px 2px; color: #6a7c8f; text-align: center; font-size: 11px; line-height: 1.5; }
 .table-wrap { margin: 17px 0; overflow-x: auto; border: 1px solid #dce6ef; border-radius: 10px; background: rgba(255,255,255,.92); }
 table { width: 100%; border-collapse: collapse; color: #40546a; font-size: 13px; line-height: 1.5; }

@@ -1,10 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" role="img" aria-labelledby="t d">
-  <title id="t">Ley de la reflexión</title><desc id="d">Ángulos de incidencia y reflexión iguales medidos desde la normal.</desc>
-  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="context-stroke"/></marker></defs>
-  <rect width="800" height="260" rx="18" fill="#f7fbff"/><path d="M120 190h560" stroke="#4b6a87" stroke-width="6" stroke-linecap="round"/>
-  <path d="M400 190V35" stroke="#8498aa" stroke-width="2" stroke-dasharray="7 7"/>
-  <path d="M270 48 400 190" stroke="#e2a02a" stroke-width="5" marker-end="url(#arrow)"/><path d="M400 190 530 48" stroke="#d45a50" stroke-width="5" marker-end="url(#arrow)"/>
-  <path d="M400 135a55 55 0 0 0-37 14" fill="none" stroke="#e2a02a" stroke-width="3"/><path d="M400 135a55 55 0 0 1 37 14" fill="none" stroke="#d45a50" stroke-width="3"/>
-  <text x="330" y="125" fill="#9a6715" font-family="sans-serif" font-size="19" font-weight="700">θᵢ</text><text x="447" y="125" fill="#a64038" font-family="sans-serif" font-size="19" font-weight="700">θᵣ</text>
-  <text x="407" y="48" fill="#5a728a" font-family="sans-serif" font-size="15">Normal</text><text x="322" y="222" fill="#31516f" font-family="sans-serif" font-size="15">Superficie reflectora</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title description">
+  <title id="title">Ley de la reflexión</title>
+  <desc id="description">Los ángulos de incidencia y reflexión son iguales y se miden desde la normal a la superficie.</desc>
+  <defs>
+    <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#edf4f7"/></linearGradient>
+    <linearGradient id="mirror" x2="0" y2="1"><stop stop-color="#17456b"/><stop offset=".5" stop-color="#4290aa"/><stop offset="1" stop-color="#c5e7ee"/></linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#7090a4" stroke-opacity=".07"/></pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <marker id="goldArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#d99a25"/></marker>
+    <marker id="coralArrow" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#d45a50"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="280" rx="14" fill="url(#paper)" stroke="#dce6ed"/>
+  <rect x="10" y="10" width="780" height="280" rx="14" fill="url(#grid)"/>
+  <rect x="34" y="28" width="150" height="26" rx="5" fill="#edf6f1" stroke="#dcece4"/>
+  <text x="48" y="46" fill="#315b4d" font-family="sans-serif" font-size="11" font-weight="700" letter-spacing="1">LEY DE REFLEXIÓN</text>
+  <path d="M88 208h624" stroke="url(#mirror)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M88 201h624" stroke="#eafaff" stroke-width="2" stroke-linecap="round"/>
+  <path d="M400 64v198" stroke="#8296a8" stroke-width="1.5" stroke-dasharray="5 6"/>
+  <path d="M234 58 400 208" stroke="#e2a02a" stroke-opacity=".22" stroke-width="11" filter="url(#glow)"/>
+  <path d="M234 58 400 208" fill="none" stroke="#d99a25" stroke-width="3.5" stroke-linecap="round" marker-end="url(#goldArrow)"/>
+  <path d="M400 208 566 58" stroke="#d45a50" stroke-opacity=".2" stroke-width="11" filter="url(#glow)"/>
+  <path d="M400 208 566 58" fill="none" stroke="#d45a50" stroke-width="3.5" stroke-linecap="round" marker-end="url(#coralArrow)"/>
+  <path d="M400 135A73 73 0 0 0 346 159M400 135A73 73 0 0 1 454 159" fill="none" stroke="#8498a8" stroke-width="2"/>
+  <circle cx="400" cy="208" r="6" fill="#fff" stroke="#1677a8" stroke-width="2.5"/>
+  <circle cx="234" cy="58" r="4" fill="#d99a25"/><circle cx="566" cy="58" r="4" fill="#d45a50"/>
+  <g font-family="sans-serif">
+    <text x="330" y="145" fill="#986e22" font-size="15" font-weight="700">θᵢ</text>
+    <text x="458" y="145" fill="#a8423b" font-size="15" font-weight="700">θᵣ</text>
+    <text x="411" y="82" fill="#536d85" font-size="12">normal</text>
+    <text x="324" y="251" fill="#31516f" font-size="12">superficie reflectora</text>
+    <rect x="334" y="264" width="132" height="20" rx="4" fill="#fff" fill-opacity=".85" stroke="#dce6ed"/>
+    <text x="365" y="278" fill="#315b4d" font-size="12" font-weight="700">θᵢ = θᵣ</text>
+    <text x="113" y="87" fill="#986e22" font-size="11">rayo incidente</text>
+    <text x="578" y="87" fill="#a8423b" font-size="11">rayo reflejado</text>
+  </g>
 </svg>

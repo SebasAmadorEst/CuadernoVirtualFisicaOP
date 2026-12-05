@@ -10,6 +10,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/laboratorio-snell.css">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body>
   <header class="lab-nav">
@@ -94,7 +100,7 @@
                 <div><dt>Coeficiente s, Rₛ</dt><dd id="rsValue">—</dd></div>
                 <div><dt>Coeficiente p, Rₚ</dt><dd id="rpValue">—</dd></div>
                 <div><dt>Intensidad transmitida</dt><dd id="intensityValue">—</dd></div>
-                <div><dt>Balance R + T</dt><dd id="energyBalance">—</dd></div>
+                <div><dt>Balance \(R+T\)</dt><dd id="energyBalance">—</dd></div>
               </dl>
               <p id="physicsNote" class="physics-note" aria-live="polite"></p>
             </div>
@@ -103,7 +109,7 @@
 
         <section class="instrument-panel data-panel">
           <div class="panel-heading data-heading">
-            <div><span class="section-index">D</span><h2>Registro experimental</h2><p>Construye una serie y estima <span class="math-fraction" role="math" aria-label="n dos sobre n uno"><span>n₂</span><span>n₁</span></span> con la pendiente de sin θ₁ frente a sin θ₂.</p></div>
+            <div><span class="section-index">D</span><h2>Registro experimental</h2><p>Construye una serie y estima \( \frac{n_2}{n_1} \) con la pendiente de \( \sin\theta_1 \) frente a \( \sin\theta_2 \).</p></div>
             <div class="data-actions">
               <button id="recordMeasurement" class="action-btn primary-action" type="button">＋ Registrar punto</button>
               <button id="recordSeries" class="action-btn" type="button">Registrar serie 10°–50°</button>
@@ -112,13 +118,13 @@
           </div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>#</th><th>λ (nm)</th><th>n₁</th><th>n₂</th><th>θ₁</th><th>θ₂</th><th>Pol.</th><th>R (%)</th><th>I transmitida</th><th>Δ Snell</th></tr></thead>
+              <thead><tr><th>#</th><th>\(\lambda\) (nm)</th><th>\(n_1\)</th><th>\(n_2\)</th><th>\(\theta_1\)</th><th>\(\theta_2\)</th><th>Pol.</th><th>\(R\) (%)</th><th>\(I\) transmitida</th><th>\(\Delta\) Snell</th></tr></thead>
               <tbody id="measurementRows"><tr class="empty-row"><td colspan="10">Ajusta los parámetros y registra mediciones para iniciar el análisis.</td></tr></tbody>
             </table>
           </div>
           <div class="regression-summary">
             <div><span>PENDIENTE EXPERIMENTAL</span><strong id="slopeValue">—</strong></div>
-            <div><span>VALOR TEÓRICO <span class="math-fraction" role="math" aria-label="n dos sobre n uno"><span>n₂</span><span>n₁</span></span></span><strong id="theorySlope">—</strong></div>
+            <div><span>VALOR TEÓRICO \( \frac{n_2}{n_1} \)</span><strong id="theorySlope">—</strong></div>
             <div><span>DIFERENCIA RELATIVA</span><strong id="slopeError">—</strong></div>
             <p id="dataStatus" role="status">Registra al menos tres ángulos para estimar la pendiente.</p>
           </div>
@@ -140,7 +146,7 @@
             <span class="section-index">PREGUNTAS DE ANÁLISIS</span>
             <h2>Explica lo que observas</h2>
             <details><summary>¿Por qué cambia θ₂ al variar el color?</summary><p>En un material dispersivo, el índice depende de la longitud de onda. Como la frecuencia se conserva al cruzar la interfaz, el cambio de índice altera la rapidez, la longitud de onda y el ángulo transmitido.</p></details>
-            <details><summary>¿Qué significa alcanzar el ángulo crítico?</summary><p>Para n₁ &gt; n₂, el ángulo transmitido llega a 90°. Al superar ese límite no existe una onda transmitida propagante y ocurre reflexión interna total.</p></details>
+            <details><summary>¿Qué significa alcanzar el ángulo crítico?</summary><p>Para \(n_1&gt;n_2\), el ángulo transmitido llega a \(90^\circ\). Al superar ese límite no existe una onda transmitida propagante y ocurre reflexión interna total.</p></details>
             <details><summary>¿Por qué Rₚ se anula en Brewster?</summary><p>En el modelo de medios dieléctricos ideales, el rayo reflejado y el transmitido son perpendiculares en ese ángulo; la componente p no se refleja.</p></details>
           </article>
         </section>
@@ -173,11 +179,11 @@
           <label class="parameter custom-index hidden" id="custom1Wrap" for="customN1">Índice personalizado n₁<input id="customN1" type="number" min="1" max="3" step="0.001" value="1.200"></label>
           <label class="parameter custom-index hidden" id="custom2Wrap" for="customN2">Índice personalizado n₂<input id="customN2" type="number" min="1" max="3" step="0.001" value="1.600"></label>
           <label class="parameter" for="incidenceRange">
-            <span class="parameter-label">Ángulo de incidencia θ₁ <output id="incidenceOutput">40.0°</output></span>
+            <span class="parameter-label">Ángulo de incidencia \(\theta_1\) <output id="incidenceOutput">40.0°</output></span>
             <input id="incidenceRange" type="range" min="0" max="89.5" step="0.1" value="40">
           </label>
           <label class="parameter" for="wavelengthRange">
-            <span class="parameter-label">Longitud de onda λ <output id="wavelengthOutput">550 nm</output></span>
+            <span class="parameter-label">Longitud de onda \(\lambda\) <output id="wavelengthOutput">550 nm</output></span>
             <input id="wavelengthRange" type="range" min="380" max="700" step="1" value="550">
           </label>
           <label class="parameter" for="polarization">
@@ -192,8 +198,8 @@
         <div class="parameter-hint">Los índices de agua, vidrio, acrílico y diamante varían con λ mediante una aproximación de Cauchy. El índice del modo personalizado se mantiene fijo.</div>
         <div class="control-equation">
           <span>RELACIONES DEL MODELO</span>
-          <strong>n₁ sin θ₁ = n₂ sin θ₂</strong>
-          <small>R + T = 1 · medios ideales sin absorción</small>
+          <strong>\(n_1\sin\theta_1=n_2\sin\theta_2\)</strong>
+          <small>\(R+T=1\) · medios ideales sin absorción</small>
         </div>
       </aside>
     </div>

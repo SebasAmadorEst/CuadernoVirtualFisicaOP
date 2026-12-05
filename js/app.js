@@ -105,6 +105,7 @@ function renderSpread(spread, selectedPage = (spread - 1) * 2 + 1) {
   updateControls();
   syncLocation();
   drawVisibleLabs();
+  typesetVisibleMath();
 }
 
 function renderSinglePage(index) {
@@ -125,6 +126,7 @@ function renderSinglePage(index) {
   updateControls();
   syncLocation();
   drawVisibleLabs();
+  typesetVisibleMath();
 }
 
 function navigateTo(index) {
@@ -140,6 +142,28 @@ function navigateTo(index) {
 
 function showPage(index) {
   navigateTo(index);
+}
+
+function typesetVisibleMath() {
+  const mathJax = window.MathJax;
+  if (!mathJax?.typesetPromise || !mathJax.startup?.promise) return;
+  const visiblePages = pages
+    .filter(page => page.classList.contains('active'))
+    .map(page => page.querySelector('.page-content-wrapper'));
+  mathJax.startup.promise
+    .then(() => mathJax.typesetPromise(visiblePages))
+    .catch(error => console.error('No fue posible presentar las fórmulas LaTeX.', error));
+}
+
+function typesetMathElement(element) {
+  const mathJax = window.MathJax;
+  if (!mathJax?.typesetPromise || !mathJax.startup?.promise) return;
+  mathJax.startup.promise
+    .then(() => {
+      mathJax.typesetClear([element]);
+      return mathJax.typesetPromise([element]);
+    })
+    .catch(error => console.error('No fue posible presentar las fórmulas LaTeX.', error));
 }
 
 function drawVisibleLabs() {
@@ -270,22 +294,41 @@ function drawSnell() {
     (h - y0 - 25) / Math.max(Math.cos(thetaForLowerRay), 0.15)
   );
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = '#edf7ff';
+  const upperMedium = ctx.createLinearGradient(0, 0, w, y0);
+  upperMedium.addColorStop(0, '#f3f9ff');
+  upperMedium.addColorStop(1, '#e5f1fb');
+  const lowerMedium = ctx.createLinearGradient(0, y0, w, h);
+  lowerMedium.addColorStop(0, '#e4f4ed');
+  lowerMedium.addColorStop(1, '#f4faf7');
+  ctx.fillStyle = upperMedium;
   ctx.fillRect(0, 0, w, y0);
-  ctx.fillStyle = '#e8f6f2';
+  ctx.fillStyle = lowerMedium;
   ctx.fillRect(0, y0, w, h - y0);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(57, 103, 140, .06)';
+  ctx.lineWidth = 1;
+  for (let x = 20; x < w; x += 32) {
+    ctx.beginPath(); ctx.moveTo(x, 12); ctx.lineTo(x, h - 12); ctx.stroke();
+  }
+  ctx.restore();
   ctx.fillStyle = '#325a78';
   ctx.font = '600 12px "DM Sans", sans-serif';
   ctx.fillText(`Medio 1 · n₁ = ${n1.toFixed(2)}`, 13, 22);
   ctx.fillText(`Medio 2 · n₂ = ${n2.toFixed(2)}`, 13, h - 13);
-  ctx.strokeStyle = '#7890a5';
-  ctx.setLineDash([]);
-  ctx.lineWidth = 2;
+  ctx.strokeStyle = '#5c829b';
+  ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(w, y0); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,255,.9)';
+  ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, y0 + 2); ctx.lineTo(w, y0 + 2); ctx.stroke();
   ctx.setLineDash([5, 5]);
   ctx.lineWidth = 1.3;
+  ctx.strokeStyle = '#8296a8';
   ctx.beginPath(); ctx.moveTo(x0, 13); ctx.lineTo(x0, h - 12); ctx.stroke();
   ctx.setLineDash([]);
+  ctx.fillStyle = '#647b8d';
+  ctx.font = '9px "DM Mono", monospace';
+  ctx.fillText('normal', x0 + 7, 17);
 
   const incidentStart = { x: x0 - Math.sin(theta1) * length, y: y0 - Math.cos(theta1) * length };
   drawArrow(ctx, incidentStart.x, incidentStart.y, x0, y0, '#e1a029', 3);
@@ -297,12 +340,15 @@ function drawSnell() {
   }
   ctx.fillStyle = '#213e59';
   ctx.beginPath(); ctx.arc(x0, y0, 4, 0, Math.PI * 2); ctx.fill();
-  drawAngle(ctx, x0, y0, -Math.PI / 2, -Math.PI / 2 + theta1, 34, '#d3911a');
-  if (totalInternal) drawAngle(ctx, x0, y0, -Math.PI / 2, -Math.PI / 2 - theta1, 24, '#c34d46');
-  else drawAngle(ctx, x0, y0, Math.PI / 2 - theta2, Math.PI / 2, 29, '#14866f');
+  ctx.beginPath(); ctx.arc(x0, y0, 8, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(33, 62, 89, .28)'; ctx.lineWidth = 1; ctx.stroke();
+  drawAngle(ctx, x0, y0, -Math.PI / 2 - theta1, -Math.PI / 2, 34, '#d3911a');
+  drawAngle(ctx, x0, y0, -Math.PI / 2, -Math.PI / 2 + theta1, 24, '#c34d46');
+  if (!totalInternal && theta2 !== null) drawAngle(ctx, x0, y0, Math.PI / 2 - theta2, Math.PI / 2, 29, '#14866f');
   ctx.fillStyle = '#293f54';
   ctx.font = '700 11px "DM Sans", sans-serif';
-  ctx.fillText('θ₁', x0 - 43, y0 - 35);
+  ctx.fillText(`θ₁ ${(theta1 * 180 / Math.PI).toFixed(1)}°`, x0 - 61, y0 - 40);
+  ctx.fillText(`θᵣ ${(theta1 * 180 / Math.PI).toFixed(1)}°`, x0 + 17, y0 - 34);
   if (!totalInternal && theta2 !== null) ctx.fillText('θ₂', x0 + 13, y0 + 39);
   if (totalInternal) {
     ctx.fillStyle = '#a64036';
@@ -311,7 +357,7 @@ function drawSnell() {
   } else if (critical !== null && Math.abs(theta1 - critical) < 0.015) {
     ctx.fillStyle = '#9b6b16';
     ctx.font = '700 11px "DM Sans", sans-serif';
-    ctx.fillText('θ₂ = 90° · ángulo crítico', Math.max(8, x0 - 83), h - 31);
+    ctx.fillText('Incidencia crítica', Math.max(8, x0 - 55), h - 31);
   }
 
   theta1Out.value = `${Math.round(theta1 * 180 / Math.PI)}°`;
@@ -321,19 +367,26 @@ function drawSnell() {
   const left = n1 * Math.sin(theta1);
   const right = totalInternal ? null : n2 * Math.sin(theta2);
   snellCheck.textContent = right === null ? 'TIR' : `${left.toFixed(3)} ≈ ${right.toFixed(3)}`;
-  snellStatus.textContent = totalInternal
-    ? 'El rayo va del índice mayor al menor y supera el ángulo crítico: reflexión interna total.'
-    : 'Rayo transmitido calculado con la ley de Snell. El rayo reflejado también cumple θᵣ = θ₁.';
+  snellStatus.innerHTML = totalInternal
+    ? 'El rayo va del índice mayor al menor y cumple \\(\\theta_1>\\theta_c\\): reflexión interna total.'
+    : 'Rayo transmitido calculado con la ley de Snell. El rayo reflejado también cumple \\(\\theta_r=\\theta_1\\).';
+  if (snellStatus.closest('.page')?.classList.contains('active')) typesetMathElement(snellStatus);
 }
 function drawArrow(ctx, x1, y1, x2, y2, color, width) {
   const angle = Math.atan2(y2 - y1, x2 - x1);
-  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
+  const arrowSize = Math.max(5, Math.min(8, ctx.canvas.clientWidth * .012));
+  ctx.save();
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width + 3; ctx.lineCap = 'round';
+  ctx.globalAlpha = .2; ctx.shadowColor = color; ctx.shadowBlur = 9;
   ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.shadowBlur = 0; ctx.globalAlpha = 1; ctx.lineWidth = width;
+  ctx.stroke();
   ctx.beginPath();
   ctx.moveTo(x2, y2);
-  ctx.lineTo(x2 - 9 * Math.cos(angle - .42), y2 - 9 * Math.sin(angle - .42));
-  ctx.lineTo(x2 - 9 * Math.cos(angle + .42), y2 - 9 * Math.sin(angle + .42));
+  ctx.lineTo(x2 - arrowSize * Math.cos(angle - .42), y2 - arrowSize * Math.sin(angle - .42));
+  ctx.lineTo(x2 - arrowSize * Math.cos(angle + .42), y2 - arrowSize * Math.sin(angle + .42));
   ctx.closePath(); ctx.fill();
+  ctx.restore();
 }
 function drawAngle(ctx, x, y, start, end, radius, color) {
   ctx.strokeStyle = color; ctx.lineWidth = 2;
@@ -405,90 +458,220 @@ function drawMirror() {
 
   const maxD = Math.max(objectDistance, Number.isFinite(imageDistance) ? Math.abs(imageDistance) : objectDistance, 2 * absF);
   const mirrorX = w * .73;
-  const scale = Math.min((mirrorX - 30) / (maxD * 1.18), h * .37 / Math.max(objectHeight, Math.abs(imageHeight), 1));
-  const axisY = h * .68;
+  const rightRoom = w - mirrorX - 18;
+  let scale = Math.min((mirrorX - 30) / (maxD * 1.18), h * .34 / Math.max(objectHeight, Math.abs(imageHeight), 1));
+  if (imageDistance < 0) scale = Math.min(scale, rightRoom / (Math.abs(imageDistance) * 1.12));
+  const axisY = h * .62;
   const objectX = mirrorX - objectDistance * scale;
   const imageX = Number.isFinite(imageDistance) ? mirrorX - imageDistance * scale : mirrorX + 80;
   const objectTipY = axisY - objectHeight * scale;
   const imageTipY = axisY - imageHeight * scale;
   const focusX = mirrorX - f * scale;
   const centerX = mirrorX - 2 * f * scale;
+  const focalPixels = absF * scale;
+  const firstHitX = mirrorSurfaceX(mirrorX, axisY, objectTipY, concave, focalPixels);
 
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = '#f9fcff'; ctx.fillRect(0, 0, w, h);
-  ctx.strokeStyle = '#7b91a6'; ctx.lineWidth = 1.4;
+  const background = ctx.createLinearGradient(0, 0, w, h);
+  background.addColorStop(0, '#f1f7fc');
+  background.addColorStop(1, '#fbfdfd');
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, w, h);
+  ctx.save();
+  ctx.strokeStyle = 'rgba(57, 103, 140, .065)';
+  ctx.lineWidth = 1;
+  for (let x = 20; x < w; x += 34) {
+    ctx.beginPath(); ctx.moveTo(x, 12); ctx.lineTo(x, h - 16); ctx.stroke();
+  }
+  for (let y = 22; y < h; y += 34) {
+    ctx.beginPath(); ctx.moveTo(12, y); ctx.lineTo(w - 12, y); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.strokeStyle = '#657d91'; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(14, axisY); ctx.lineTo(w - 12, axisY); ctx.stroke();
-  ctx.setLineDash([4, 4]); ctx.strokeStyle = '#acbdcc';
-  ctx.beginPath(); ctx.moveTo(focusX, 20); ctx.lineTo(focusX, h - 24); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(centerX, 20); ctx.lineTo(centerX, h - 24); ctx.stroke();
+  drawArrowHead(ctx, w - 29, axisY, w - 12, axisY, '#657d91', 7);
+  ctx.setLineDash([4, 5]); ctx.lineWidth = 1;
+  ctx.strokeStyle = '#7ab3a4';
+  if (focusX > 12 && focusX < w - 12) {
+    ctx.beginPath(); ctx.moveTo(focusX, 18); ctx.lineTo(focusX, h - 22); ctx.stroke();
+  }
+  ctx.strokeStyle = '#a8b8c5';
+  if (centerX > 12 && centerX < w - 12) {
+    ctx.beginPath(); ctx.moveTo(centerX, 18); ctx.lineTo(centerX, h - 22); ctx.stroke();
+  }
   ctx.setLineDash([]);
 
-  // Reflecting surface: concave curves toward the object; convex away from it.
-  ctx.strokeStyle = '#1c5e91'; ctx.lineWidth = 6; ctx.lineCap = 'round';
-  ctx.beginPath();
-  if (concave) {
-    ctx.moveTo(mirrorX, axisY - 92);
-    ctx.quadraticCurveTo(mirrorX - 30, axisY, mirrorX, axisY + 92);
-  } else {
-    ctx.moveTo(mirrorX - 12, axisY - 92);
-    ctx.quadraticCurveTo(mirrorX + 19, axisY, mirrorX - 12, axisY + 92);
-  }
+  drawMirrorProfile(ctx, mirrorX, axisY, h, objectTipY, concave, focalPixels);
+  const mirrorGradient = ctx.createLinearGradient(mirrorX - 28, 0, mirrorX + 18, 0);
+  mirrorGradient.addColorStop(0, '#123e67');
+  mirrorGradient.addColorStop(.58, '#2777a1');
+  mirrorGradient.addColorStop(1, '#b8e3ef');
+  ctx.save();
+  ctx.lineCap = 'round'; ctx.strokeStyle = mirrorGradient; ctx.lineWidth = 11;
+  ctx.shadowColor = 'rgba(17, 74, 113, .32)'; ctx.shadowBlur = 10;
   ctx.stroke();
-  ctx.fillStyle = '#335b7c'; ctx.font = '700 11px "DM Sans",sans-serif';
-  ctx.fillText('V', mirrorX - 4, axisY + 17);
-  ctx.fillText('F', focusX - 4, axisY + 17);
-  ctx.fillText('C', centerX - 4, axisY + 17);
-  ctx.fillText('eje principal', 16, axisY - 8);
+  ctx.shadowBlur = 0; ctx.strokeStyle = '#eafaff'; ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.restore();
+
+  const axisMarker = (x, label, color) => {
+    if (x < 12 || x > w - 20) return;
+    ctx.beginPath(); ctx.fillStyle = color; ctx.arc(x, axisY, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#34536d'; ctx.font = '700 10px "DM Mono",monospace'; ctx.fillText(label, x - 4, axisY + 15);
+  };
+  axisMarker(mirrorX, 'V', '#1677a8');
+  if (focusX > 12 && focusX < w - 12) axisMarker(focusX, 'F', '#168b68');
+  if (centerX > 12 && centerX < w - 12) axisMarker(centerX, 'C', '#768b91');
+  ctx.fillStyle = '#667e92'; ctx.font = '9px "DM Mono",monospace'; ctx.fillText('eje principal', 16, axisY - 8);
+  ctx.fillStyle = '#315b7a'; ctx.font = '600 9px "DM Mono",monospace';
+  ctx.fillText('ESPEJO ESFÉRICO · MODELO PARAXIAL', 14, 17);
 
   drawObject(ctx, objectX, axisY, objectTipY, '#174f83');
-  ctx.fillStyle = '#174f83'; ctx.font = '700 11px "DM Sans",sans-serif'; ctx.fillText('objeto', objectX - 20, objectTipY - 9);
+  ctx.fillStyle = '#174f83'; ctx.font = '600 9px "DM Mono",monospace'; ctx.fillText('objeto', objectX - 21, objectTipY - 9);
 
-  const hitY1 = objectTipY;
-  const hit1 = { x: mirrorX, y: hitY1 };
-  drawRay(ctx, objectX, objectTipY, hit1.x, hit1.y, '#e2a02a', false);
-  if (concave) {
-    drawRay(ctx, hit1.x, hit1.y, imageX, imageTipY, '#d45a50', false);
+  drawIncidentRay(ctx, objectX, objectTipY, firstHitX, objectTipY, '#e2a02a');
+  if (Number.isFinite(imageDistance)) {
+    drawReflectedRay(ctx, firstHitX, objectTipY, imageX, imageTipY, '#d45a50', imageDistance < 0);
+    drawIncidentRay(ctx, objectX, objectTipY, mirrorX, axisY, '#d4a135', 1.8);
+    drawReflectedRay(ctx, mirrorX, axisY, imageX, imageTipY, '#178b78', imageDistance < 0);
   } else {
-    drawRay(ctx, hit1.x, hit1.y, w - 12, hit1.y + (hit1.y - focusX) * .23, '#d45a50', false);
-    drawRay(ctx, hit1.x, hit1.y, focusX - (mirrorX - hit1.x) * .55, imageTipY, '#a776bf', true);
+    const raySlope = (axisY - objectTipY) / (focusX - mirrorX);
+    const reflectedEndX = Math.max(12, mirrorX - 92);
+    drawRay(ctx, firstHitX, objectTipY, reflectedEndX, objectTipY + raySlope * (reflectedEndX - firstHitX), '#d45a50', false);
+    drawIncidentRay(ctx, objectX, objectTipY, mirrorX, axisY, '#d4a135', 1.8);
+    drawRay(ctx, mirrorX, axisY, reflectedEndX, axisY + raySlope * (reflectedEndX - mirrorX), '#178b78', false);
   }
-  const cDist = centerX - objectX;
-  const hit2Y = objectTipY + ((mirrorX - objectX) / (centerX - objectX || 1)) * (axisY - objectTipY);
-  drawRay(ctx, objectX, objectTipY, mirrorX, hit2Y, '#178b78', false);
-  if (concave && Number.isFinite(imageDistance)) drawRay(ctx, mirrorX, hit2Y, imageX, imageTipY, '#178b78', false);
-  else if (!concave) drawRay(ctx, mirrorX, hit2Y, w - 12, hit2Y + (hit2Y - objectTipY) * .8, '#178b78', false);
 
   if (Number.isFinite(imageDistance)) {
     drawObject(ctx, imageX, axisY, imageTipY, imageDistance < 0 ? '#9468b3' : '#118c79', imageDistance < 0);
     ctx.fillStyle = imageDistance < 0 ? '#82589f' : '#11816f';
-    ctx.fillText(imageDistance < 0 ? 'imagen virtual' : 'imagen real', Math.min(w - 94, imageX - 34), imageTipY - 9);
+    ctx.font = '600 9px "DM Mono",monospace';
+    ctx.fillText(imageDistance < 0 ? 'imagen virtual' : 'imagen real', Math.min(w - 100, imageX - 40), imageTipY - 9);
   }
-  ctx.fillStyle = '#71869a'; ctx.font = '10px "DM Sans",sans-serif';
-  ctx.fillText('Objeto', Math.max(14, objectX - 17), h - 10);
-  ctx.fillText('Espejo', mirrorX - 20, h - 10);
+  drawMirrorDimension(ctx, objectX, mirrorX, Math.min(h - 31, axisY + 40), `dₒ = ${objectDistance} cm`, '#5b7782');
+  if (Number.isFinite(imageDistance)) {
+    drawMirrorDimension(ctx, mirrorX, imageX, Math.min(h - 12, axisY + 60), `dᵢ = ${imageDistance.toFixed(1)} cm`, imageDistance < 0 ? '#9468b3' : '#168b68');
+  }
+  ctx.fillStyle = '#71869a'; ctx.font = '8px "DM Mono",monospace';
+  ctx.fillText('OBJETO', Math.max(14, objectX - 17), h - 6);
 
   if (!Number.isFinite(imageDistance)) {
-    mirrorResults.innerHTML = '<b>Imagen en el infinito.</b><br>El objeto está en el foco; los rayos reflejados salen paralelos.';
+    mirrorResults.innerHTML = '<b>Imagen en el infinito.</b><br>\\(d_o=f\\): los rayos reflejados salen paralelos.';
   } else {
     const nature = imageDistance > 0 ? 'real, delante del espejo' : 'virtual, detrás del espejo';
     const orientation = magnification < 0 ? 'invertida' : 'derecha';
-    mirrorResults.innerHTML = `<b>dᵢ = ${imageDistance.toFixed(2)} cm</b><br>m = ${magnification.toFixed(3)}<br>hᵢ = ${imageHeight.toFixed(2)} cm<br>Imagen ${nature}, ${orientation} y ${Math.abs(magnification) > 1.001 ? 'aumentada' : Math.abs(magnification) < .999 ? 'reducida' : 'del mismo tamaño'}.`;
+    mirrorResults.innerHTML = `<b>\\(d_i = ${imageDistance.toFixed(2)}\\,\\text{cm}\\)</b><br>\\(m = ${magnification.toFixed(3)}\\)<br>\\(h_i = ${imageHeight.toFixed(2)}\\,\\text{cm}\\)<br>Imagen ${nature}, ${orientation} y ${Math.abs(magnification) > 1.001 ? 'aumentada' : Math.abs(magnification) < .999 ? 'reducida' : 'del mismo tamaño'}.`;
   }
+  if (mirrorResults.closest('.page')?.classList.contains('active')) typesetMathElement(mirrorResults);
 }
 function drawObject(ctx, x, axis, tipY, color, dashed = false) {
   ctx.save();
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 3;
+  ctx.shadowColor = color; ctx.shadowBlur = dashed ? 0 : 7;
   if (dashed) ctx.setLineDash([5, 4]);
   ctx.beginPath(); ctx.moveTo(x, axis); ctx.lineTo(x, tipY); ctx.stroke();
+  ctx.shadowBlur = 0;
   if (!dashed) {
     ctx.beginPath(); ctx.moveTo(x, tipY); ctx.lineTo(x - 5, tipY + 9); ctx.lineTo(x + 5, tipY + 9); ctx.closePath(); ctx.fill();
   }
   ctx.restore();
 }
-function drawRay(ctx, x1, y1, x2, y2, color, dashed) {
-  ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 2;
+function mirrorSurfaceX(mirrorX, axisY, y, concave, focalPixels) {
+  const offset = y - axisY;
+  const sag = offset * offset / (4 * Math.max(focalPixels, 1e-6));
+  return mirrorX + (concave ? -sag : sag);
+}
+function drawMirrorProfile(ctx, mirrorX, axisY, height, objectTipY, concave, focalPixels) {
+  const extent = Math.max(82, Math.abs(objectTipY - axisY) + 10);
+  const topExtent = Math.min(extent, axisY - 18);
+  const bottomExtent = Math.min(extent, height - axisY - 18);
+  ctx.beginPath();
+  for (let step = 0; step <= 48; step += 1) {
+    const y = axisY - topExtent + (topExtent + bottomExtent) * step / 48;
+    const x = mirrorSurfaceX(mirrorX, axisY, y, concave, focalPixels);
+    if (step === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+}
+function drawArrowHead(ctx, x1, y1, x2, y2, color, size = 8) {
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - size * Math.cos(angle - .48), y2 - size * Math.sin(angle - .48));
+  ctx.lineTo(x2 - size * Math.cos(angle + .48), y2 - size * Math.sin(angle + .48));
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+function drawRay(ctx, x1, y1, x2, y2, color, dashed, width = 2.2, showArrow = true) {
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width + (dashed ? 0 : 3);
+  ctx.globalAlpha = dashed ? .7 : .2;
+  ctx.lineCap = 'round';
+  ctx.shadowColor = color;
+  ctx.shadowBlur = dashed ? 0 : 8;
   if (dashed) ctx.setLineDash([5, 4]);
-  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.globalAlpha = 1;
+  ctx.lineWidth = width;
+  ctx.stroke();
+  ctx.restore();
+  if (!dashed && showArrow) {
+    const arrowSize = Math.max(4.5, Math.min(7, ctx.canvas.clientWidth * .012));
+    drawArrowHead(ctx, x1, y1, x2, y2, color, arrowSize);
+  }
+}
+function drawIncidentRay(ctx, x1, y1, surfaceX, surfaceY, color, width = 2.2) {
+  drawRay(ctx, x1, y1, surfaceX, surfaceY, color, false, width, false);
+  const dx = surfaceX - x1;
+  const dy = surfaceY - y1;
+  const length = Math.hypot(dx, dy);
+  if (length < 20) return;
+  const arrowDistance = Math.min(16, length * .3);
+  const arrowRatio = (length - arrowDistance) / length;
+  const arrowSize = Math.max(4.5, Math.min(7, ctx.canvas.clientWidth * .012));
+  drawArrowHead(ctx, x1, y1, x1 + dx * arrowRatio, y1 + dy * arrowRatio, color, arrowSize);
+}
+function drawReflectedRay(ctx, mirrorX, hitY, imageX, imageY, color, virtual) {
+  if (!virtual) {
+    drawRay(ctx, mirrorX, hitY, imageX, imageY, color, false);
+    return;
+  }
+  const deltaX = imageX - mirrorX;
+  if (Math.abs(deltaX) < 1e-8) return;
+  const slope = (imageY - hitY) / deltaX;
+  const leftX = Math.max(12, mirrorX - 92);
+  drawRay(ctx, mirrorX, hitY, leftX, hitY + slope * (leftX - mirrorX), color, false);
+  drawRay(ctx, mirrorX, hitY, imageX, imageY, '#9a79b0', true, 1.5);
+}
+function drawMirrorDimension(ctx, x1, x2, y, label, color) {
+  if (Math.abs(x2 - x1) < 24) return;
+  const left = Math.min(x1, x2);
+  const right = Math.max(x1, x2);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(left, y - 4); ctx.lineTo(left, y + 4);
+  ctx.moveTo(right, y - 4); ctx.lineTo(right, y + 4);
+  ctx.moveTo(left + 8, y); ctx.lineTo(right - 8, y);
+  ctx.stroke();
+  drawArrowHead(ctx, left + 9, y, left, y, color, 5);
+  drawArrowHead(ctx, right - 9, y, right, y, color, 5);
+  ctx.font = '8px "DM Mono",monospace';
+  ctx.textAlign = 'center';
+  const midX = (left + right) / 2;
+  const textWidth = ctx.measureText(label).width;
+  ctx.fillStyle = 'rgba(255,255,255,.92)';
+  ctx.fillRect(midX - textWidth / 2 - 4, y - 13, textWidth + 8, 11);
+  ctx.fillStyle = color;
+  ctx.fillText(label, midX, y - 5);
+  ctx.restore();
 }
 [mirrorType, focalRange, objectRange, heightRange].forEach(control => {
   control.addEventListener('input', drawMirror);

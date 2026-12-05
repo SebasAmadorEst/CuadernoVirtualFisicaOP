@@ -1,11 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 275" role="img" aria-labelledby="t d">
-  <title id="t">Elementos de un espejo cóncavo</title><desc id="d">Eje principal y localización de C, F y V de un espejo cóncavo.</desc>
-  <rect width="800" height="275" rx="18" fill="#f8fbff"/><path d="M46 162h690" stroke="#788ea3" stroke-width="2"/>
-  <path d="M600 55Q548 162 600 269" fill="none" stroke="#155b91" stroke-width="8" stroke-linecap="round"/>
-  <path d="M190 145v34M380 145v34M570 145v34" stroke="#345b7a" stroke-width="3"/>
-  <circle cx="190" cy="162" r="8" fill="#e3a32f"/><circle cx="380" cy="162" r="8" fill="#188c78"/><circle cx="570" cy="162" r="8" fill="#165e9b"/>
-  <text x="177" y="132" fill="#4a6279" font-family="sans-serif" font-size="17" font-weight="700">C</text><text x="371" y="132" fill="#4a6279" font-family="sans-serif" font-size="17" font-weight="700">F</text><text x="565" y="132" fill="#4a6279" font-family="sans-serif" font-size="17" font-weight="700">V</text>
-  <path d="M190 205h190M380 205h190" stroke="#8a9eb0" stroke-width="2"/><path d="m190 205 10-6v12zM380 205l-10-6v12zM570 205l-10-6v12z" fill="#8a9eb0"/>
-  <g fill="#536e86" font-family="sans-serif" font-size="15" text-anchor="middle"><text x="276" y="221">R</text><path d="M266 225h20" stroke="#536e86"/><text x="276" y="242">2</text><text x="303" y="232">= f</text><text x="459" y="232">f =</text><text x="493" y="221">R</text><path d="M483 225h20" stroke="#536e86"/><text x="493" y="242">2</text></g>
-  <text x="621" y="151" fill="#31516f" font-family="sans-serif" font-size="14">Espejo</text><text x="68" y="151" fill="#536e86" font-family="sans-serif" font-size="13">Eje principal</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 285" role="img" aria-labelledby="t d">
+  <title id="t">Elementos de un espejo cóncavo</title>
+  <desc id="d">Sobre el eje principal, el centro de curvatura C está a una distancia R del vértice V y el foco F está a R dividido por dos en el modelo paraxial.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#eef5f8"/></linearGradient>
+    <linearGradient id="mirror" x2="1"><stop stop-color="#173f68"/><stop offset=".6" stop-color="#3983a0"/><stop offset="1" stop-color="#d7eff2"/></linearGradient>
+    <marker id="dimension" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#758b9b"/></marker>
+  </defs>
+  <rect x="10" y="10" width="780" height="265" rx="18" fill="url(#background)"/>
+  <path d="M42 158h708" stroke="#788ea3" stroke-width="2"/>
+  <path d="M600 50Q548 158 600 266" fill="none" stroke="url(#mirror)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M600 50Q548 158 600 266" fill="none" stroke="#eefaff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M180 144v28M390 144v28M600 144v28" stroke="#345b7a" stroke-width="2"/>
+  <circle cx="180" cy="158" r="6" fill="#e3a32f"/><circle cx="390" cy="158" r="6" fill="#188c78"/><circle cx="600" cy="158" r="6" fill="#165e9b"/>
+  <text x="169" y="135" fill="#4a6279" font-family="sans-serif" font-size="16" font-weight="700">C</text>
+  <text x="384" y="135" fill="#4a6279" font-family="sans-serif" font-size="16" font-weight="700">F</text>
+  <text x="596" y="135" fill="#4a6279" font-family="sans-serif" font-size="16" font-weight="700">V</text>
+  <path d="M180 200h420" stroke="#8296a8" stroke-width="1.5" marker-start="url(#dimension)" marker-end="url(#dimension)"/>
+  <path d="M390 226h210" stroke="#168b68" stroke-width="1.5" marker-start="url(#dimension)" marker-end="url(#dimension)"/>
+  <rect x="365" y="183" width="52" height="20" rx="5" fill="#f8fbff"/>
+  <text x="391" y="197" text-anchor="middle" fill="#536e86" font-family="sans-serif" font-size="14">R</text>
+  <rect x="472" y="209" width="48" height="20" rx="5" fill="#f8fbff"/>
+  <text x="496" y="223" text-anchor="middle" fill="#168b68" font-family="sans-serif" font-size="14">f</text>
+  <text x="620" y="148" fill="#31516f" font-family="sans-serif" font-size="13">espejo</text>
+  <text x="55" y="148" fill="#536e86" font-family="sans-serif" font-size="12">eje principal</text>
+  <text x="400" y="257" text-anchor="middle" fill="#536e86" font-family="sans-serif" font-size="13">C − F = F − V = f = R/2  ·  aproximación paraxial</text>
 </svg>
