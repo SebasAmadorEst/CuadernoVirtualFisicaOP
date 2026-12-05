@@ -88,6 +88,10 @@
             <img src="imagenes/Collage de óptica_ prismas, espejos y refracción-4.png" alt="Ilustraciones de óptica con un prisma, refracción en agua y espejos cóncavo y convexo">
             <figcaption>Ilustraciones de distintos fenómenos ópticos representados por el modelo geométrico de los rayos.</figcaption>
           </figure>
+          <div class="image-panel">
+            <img src="imagenes/optica-rayos.svg" alt="Haz de luz que se refleja y refracta al llegar a una superficie">
+            <p class="caption">Figura 1. En óptica geométrica, un rayo indica la dirección local de propagación de la energía luminosa.</p>
+          </div>
           <div class="grid two">
             <article class="card"><h2>Modelo de rayo</h2><p>Un rayo es una curva orientada perpendicular a los frentes de onda. En un medio uniforme, la luz se propaga en línea recta. Los rayos permiten predecir sombras, reflexión y formación de imágenes cuando las dimensiones del sistema son mucho mayores que la longitud de onda.</p></article>
             <article class="card"><h2>Lo que el modelo no describe</h2><p>La difracción, la interferencia y la polarización requieren considerar el carácter ondulatorio y, en contextos adecuados, electromagnético de la luz. Si una abertura es comparable con la longitud de onda visible, la aproximación de rayos pierde precisión.</p></article>
@@ -102,6 +106,7 @@
             <img src="imagenes/Reflexión especular y difusa en laboratorio-1.png" alt="Comparación entre un haz reflejado ordenadamente por un espejo pulido y dispersado por una superficie rugosa">
             <figcaption>Una superficie lisa produce reflexión especular; las variaciones de normal en una superficie rugosa dispersan la luz.</figcaption>
           </figure>
+          <div class="image-panel compact"><img src="imagenes/reflexion.svg" alt="Diagrama rotulado de reflexión: normal, rayo incidente y rayo reflejado"><p class="caption">Figura 2. El rayo incidente, el reflejado y la normal están en un mismo plano.</p></div>
           <div class="formula-card"><span class="formula-label">Ley de la reflexión</span><span class="formula">\[\theta_i=\theta_r\]</span><p>El rayo incidente, el reflejado y la normal están contenidos en el mismo plano. Los ángulos son no negativos y se miden con respecto a la normal local.</p></div>
           <div class="grid two">
             <article class="card"><h2>Reflexión especular</h2><p>Una superficie lisa refleja rayos paralelos en direcciones ordenadas y puede formar una imagen. Una superficie rugosa refleja cada rayo según la misma ley local, pero las normales varían de punto a punto y el haz se dispersa.</p></article>
@@ -135,6 +140,7 @@
             <img src="imagenes/Refracción de luz en agua-1.png" alt="Ilustración de un rayo láser que se refracta al entrar en agua">
             <figcaption>Ilustración de la refracción en agua; los ángulos se miden desde la normal.</figcaption>
           </figure>
+          <div class="image-panel compact"><img src="imagenes/ley-snell.svg" alt="Rayo de luz al pasar de un medio de menor índice a otro de mayor índice"><p class="caption">Figura 3. Al pasar a un índice mayor, el rayo se desvía hacia la normal.</p></div>
           <div class="formula-card prominent"><span class="formula-label">Ley de la refracción</span><span class="formula">\[n_1\sin\theta_1=n_2\sin\theta_2\]</span><p>\(\theta_1\) y \(\theta_2\) se miden desde la normal en los medios 1 y 2, respectivamente. Esta relación se aplica a una interfaz plana entre medios isotrópicos.</p></div>
           <h2 class="section-title">Lectura física del resultado</h2>
           <ul class="check-list"><li>Si n₂ &gt; n₁ y la transmisión existe, entonces θ₂ &lt; θ₁: el rayo se acerca a la normal.</li><li>Si n₂ &lt; n₁, entonces θ₂ &gt; θ₁: el rayo se aleja de la normal.</li><li>Si θ₁ = 0°, no hay desviación angular: el rayo atraviesa la frontera en dirección normal.</li><li>La trayectoria es reversible: intercambiar fuente y observador conserva la ley.</li></ul>
@@ -179,6 +185,7 @@
             <img src="imagenes/Fibra óptica con luz azul neón-4.png" alt="Luz azul guiada por reflexiones internas dentro de una fibra óptica transparente">
             <figcaption>Las fibras ópticas guían la luz mediante reflexión interna total en la interfaz entre núcleo y revestimiento.</figcaption>
           </figure>
+          <div class="image-panel compact"><img src="imagenes/reflexion-total.svg" alt="Rayo en el medio denso que alcanza el ángulo crítico y se refleja internamente"><p class="caption">Figura 4. En θc el rayo refractado es rasante; para ángulos mayores no existe rayo transmitido propagante.</p></div>
           <div class="formula-card prominent"><span class="formula-label">Ángulo crítico · solo si \(n_1&gt;n_2\)</span><div class="formula-stack"><span>\[\sin\theta_c=\frac{n_2}{n_1}\]</span><span>\[\theta_c=\arcsin\left(\frac{n_2}{n_1}\right)\]</span></div><p>Para \(\theta_1=\theta_c\), \(\theta_2=90^\circ\). Para \(\theta_1&gt;\theta_c\), toda la luz se refleja idealmente dentro del medio de mayor índice.</p></div>
           <div class="grid two"><article class="card"><h2>Condiciones necesarias</h2><ul><li>La luz viaja inicialmente en el medio de índice mayor.</li><li>El segundo medio tiene menor índice.</li><li>El ángulo de incidencia supera el ángulo crítico.</li></ul></article><article class="card"><h2>Usos tecnológicos</h2><p>La guía de luz en fibras ópticas se basa en reflexión interna en una interfaz núcleo-revestimiento. La geometría de aceptación y las pérdidas reales también dependen de la estructura, el material y la curvatura.</p></article></div>
           <div class="worked"><h2>Ejemplo resuelto · vidrio a aire</h2><p>Para \(n_1=1{,}50\) y \(n_2=1{,}00\):</p><ol><li>\(\sin\theta_c=\frac{1{,}00}{1{,}50}=0{,}6667\).</li><li>\(\theta_c=\arcsin(0{,}6667)\).</li><li><b>\(\theta_c\approx41{,}8^\circ\)</b>. A \(45^\circ\) de incidencia ocurre reflexión interna total ideal.</li></ol></div>
@@ -191,6 +198,7 @@
             <img src="imagenes/Espectro de luz en laboratorio óptico-5.png" alt="Haz de luz blanca separado en colores por un prisma en un montaje de óptica">
             <figcaption>La separación cromática del prisma ilustra la dispersión y el recorrido ideal de los rayos.</figcaption>
           </figure>
+          <div class="image-panel compact"><img src="imagenes/dispersion.svg" alt="Luz blanca separada en colores al atravesar un prisma triangular"><p class="caption">Figura 5. El prisma refracta cada longitud de onda de forma distinta y dispersa la luz blanca.</p></div>
           <div class="grid two"><article class="card"><h2>Dispersión normal</h2><p>En el rango visible transparente de muchos materiales, el índice suele ser mayor para longitudes de onda más cortas. El violeta se desvía más que el rojo al atravesar un prisma con geometría usual.</p></article><article class="card"><h2>Descomposición espectral</h2><p>La luz blanca contiene un intervalo de longitudes de onda. El prisma no “crea” los colores: separa componentes que ya estaban presentes en la radiación incidente.</p></article></div>
           <div class="formula-card"><span class="formula-label">Relación de onda</span><span class="formula">\[v=f\lambda\qquad\text{y}\qquad n(\lambda)=\frac{c}{v(\lambda)}\]</span><p>La frecuencia se conserva en una frontera estacionaria; la rapidez y la longitud de onda varían. La dependencia \(n(\lambda)\) modifica también el ángulo obtenido por Snell.</p></div>
           <div class="note"><b>Ejemplos:</b> arcoíris (refracción, reflexión interna y dispersión en gotas), espectrómetros de prisma, aberración cromática en lentes y selección de color en sistemas ópticos.</div>
@@ -225,6 +233,12 @@
             <img src="imagenes/Espejo cóncavo y formación de imágenes-2.png" alt="Espejo cóncavo que forma imágenes reales y virtuales según la posición del objeto">
             <figcaption>Según la posición del objeto, el espejo cóncavo puede formar imágenes reales o virtuales.</figcaption>
           </figure>
+          <div class="image-panel case-diagram">
+            <div class="case-diagram-scroll" role="region" aria-label="Casos paraxiales del espejo cóncavo, desplazable horizontalmente" tabindex="0">
+              <img src="imagenes/casos-concavo.svg" alt="Cinco diagramas de rayos característicos de un espejo cóncavo según la posición del objeto">
+            </div>
+            <p class="caption">Figura 7. Desliza horizontalmente para recorrer los cinco casos paraxiales. En \(C=2F\) la imagen tiene el mismo tamaño.</p>
+          </div>
           <div class="table-wrap"><table><caption>Resumen de casos para espejo cóncavo</caption><thead><tr><th>Posición del objeto</th><th>Posición de imagen</th><th>Orientación</th><th>Tamaño</th><th>Naturaleza</th></tr></thead><tbody><tr><td>\(d_o&gt;2f\) (más allá de \(C\))</td><td>\(f&lt;d_i&lt;2f\)</td><td>Invertida</td><td>Reducida</td><td>Real</td></tr><tr><td>\(d_o=2f\) (en \(C\))</td><td>\(d_i=2f\)</td><td>Invertida</td><td>Igual</td><td>Real</td></tr><tr><td>\(f&lt;d_o&lt;2f\)</td><td>\(d_i&gt;2f\)</td><td>Invertida</td><td>Aumentada</td><td>Real</td></tr><tr><td>\(d_o=f\)</td><td>\(d_i\to\infty\)</td><td>—</td><td>—</td><td>Rayos paralelos</td></tr><tr><td>\(0&lt;d_o&lt;f\)</td><td>\(d_i&lt;0\)</td><td>Derecha</td><td>Aumentada</td><td>Virtual</td></tr></tbody></table></div>
           <div class="note"><b>Casos límite:</b> cuando el objeto se coloca en el foco (\(d_o=f\)), los rayos reflejados son paralelos y no se obtiene una imagen a distancia finita. En laboratorio real, las aberraciones y el tamaño de la fuente hacen que el “infinito” se observe como un patrón muy extendido.</div>
         </section>
@@ -235,6 +249,7 @@
             <img src="imagenes/Espejo convexo y rayos luminosos-3.png" alt="Ilustración de un espejo convexo que refleja rayos luminosos y forma una imagen virtual">
             <figcaption>Ilustración de un espejo convexo y la formación de una imagen virtual detrás del espejo.</figcaption>
           </figure>
+          <div class="image-panel compact"><img src="imagenes/espejo-convexo.svg" alt="Diagrama de rayos de un espejo convexo con imagen virtual y reducida"><p class="caption">Figura 8. Las prolongaciones detrás del espejo se cruzan en la imagen virtual.</p></div>
           <div class="formula-card"><span class="formula-label">Convención cartesiana del cuaderno</span><div class="formula-stack"><span>\[f&lt;0\]</span><span>\[d_i&lt;0\quad\text{para un objeto real}\]</span></div><p>El aumento \(m=-\frac{d_i}{d_o}\) es positivo y menor que uno; por tanto la imagen es derecha y reducida.</p></div>
           <div class="grid two"><article class="card"><h2>Interpretación de rayos</h2><p>Los rayos reflejados divergen delante del espejo. El ojo los prolonga hacia atrás, donde parecen originarse. Como no convergen allí físicamente, la imagen es virtual y no se proyecta en una pantalla.</p></article><article class="card"><h2>Campo visual amplio</h2><p>Los espejos convexos abarcan un campo de visión mayor que los planos de tamaño comparable. Se emplean en retrovisores y vigilancia, donde la reducción de la imagen permite observar más espacio.</p></article></div>
           <div class="worked"><h2>Ejemplo resuelto · retrovisor</h2><p>Un objeto está a \(12\,\text{cm}\) de un espejo convexo con \(f=-8\,\text{cm}\).</p><ol><li>\(\frac{1}{d_i}=\frac{1}{f}-\frac{1}{d_o}=-\frac{1}{8}-\frac{1}{12}=-\frac{5}{24}\,\text{cm}^{-1}\).</li><li>\(d_i=-4{,}8\,\text{cm}\): imagen virtual detrás del espejo.</li><li>\(m=-\left(\frac{-4{,}8}{12}\right)=+0{,}40\). Imagen derecha, con \(40\,\%\) de la altura del objeto.</li></ol></div>
@@ -285,6 +300,7 @@
             <img src="imagenes/Banco óptico con espejo cóncavo y luz calida-5.png" alt="Banco óptico con espejo cóncavo utilizado para observar el enfoque real de los rayos">
             <figcaption>En un montaje real, el tamaño de la abertura y las aberraciones afectan la nitidez del foco.</figcaption>
           </figure>
+          <div class="image-panel compact"><img src="imagenes/aberracion.svg" alt="Comparación de rayos paraxiales y marginales en un espejo cóncavo con aberración esférica"><p class="caption">Figura 9. Los rayos marginales enfocan en una posición distinta que los rayos paraxiales.</p></div>
           <div class="note"><b>Modelo y realidad:</b> la ecuación gaussiana no incluye difracción, aberraciones, pérdidas, rugosidad, tamaño del espejo ni desalineación. Es una primera aproximación de diseño y análisis.</div>
         </section>
 
